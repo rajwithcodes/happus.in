@@ -1,0 +1,91 @@
+:root {
+    /* Brand Colors */
+    --color-primary: #d4af37;
+    --color-primary-hover: #b89546;
+    --color-primary-light: #f0d77a;
+
+    /* Backgrounds */
+    --color-background: #0d0d0d;
+    --color-surface: #171717;
+    --color-surface-hover: #202020;
+
+    /* Text */
+    --color-text: #faf7f0;
+    --color-text-secondary: #a3a3a3;
+    --color-text-muted: #737373;
+
+    /* Borders */
+    --color-border: #292929;
+    --color-border-gold: rgba(212, 175, 55, 0.3);
+
+    /* Status Colors */
+    --color-success: #22c55e;
+    --color-error: #ef4444;
+    --color-warning: #f59e0b;
+    --color-info: #3b82f6;
+
+    /* Typography */
+    --font-heading: "Playfair Display", Georgia, serif;
+    --font-body: "Inter", Arial, sans-serif;
+
+    /* Font Sizes */
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --text-3xl: 2rem;
+    --text-4xl: 2.5rem;
+    --text-5xl: 3.5rem;
+
+    /* Spacing */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+    --space-9: 96px;
+
+    /* Border Radius */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    --radius-full: 9999px;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.4);
+    --shadow-gold: 0 4px 20px rgba(212, 175, 55, 0.15);
+
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-normal: 300ms ease;
+    --transition-slow: 500ms ease;
+
+    /* Layout */
+    --container-width: 1440px;
+    --container-padding: 24px;
+    --navbar-height: 80px;
+
+    /* Z-index */
+    --z-navbar: 100;
+    --z-sticky-cart: 200;
+    --z-overlay: 300;
+    --z-modal: 400;
+    --z-toast: 500;
+}
+
+@media (max-width: 768px) {
+    :root {
+        --container-padding: 16px;
+        --navbar-height: 64px;
+        --text-5xl: 2.5rem;
+        --text-4xl: 2rem;
+    }
+}

@@ -1,0 +1,130 @@
+/* Fade In */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Fade Up */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scale In */
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Loading Shimmer */
+@keyframes shimmer {
+    from {
+        background-position: 200% 0;
+    }
+    to {
+        background-position: -200% 0;
+    }
+}
+
+/* Heart Animation */
+@keyframes heartPop {
+    0%, 100% {
+        transform: scale(1);
+    }
+    40% {
+        transform: scale(1.3);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+}
+
+/* Loading Spinner */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Success Tick */
+@keyframes successPop {
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Reusable Animation Classes */
+
+.animate-fade-in {
+    animation: fadeIn 400ms ease both;
+}
+
+.animate-fade-up {
+    animation: fadeUp 600ms ease both;
+}
+
+.animate-scale-in {
+    animation: scaleIn 300ms ease both;
+}
+
+.animate-heart {
+    animation: heartPop 400ms ease;
+}
+
+.animate-spin {
+    animation: spin 800ms linear infinite;
+}
+
+.animate-success {
+    animation: successPop 400ms ease both;
+}
+
+/* Button Squeeze */
+
+.press-effect {
+    transition: transform var(--transition-fast);
+}
+
+.press-effect:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+/* Skeleton Loading */
+
+.skeleton {
+    background: linear-gradient(
+        90deg,
+        var(--color-surface) 25%,
+        var(--color-surface-hover) 50%,
+        var(--color-surface) 75%
+    );
+
+    background-size: 200% 100%;
+    animation: shimmer 1.5s linear infinite;
+    border-radius: var(--radius-sm);
+}

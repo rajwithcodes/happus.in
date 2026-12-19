@@ -1,0 +1,43 @@
+@import "./variables.css";
+@import "./reset.css";
+@import "./typography.css";
+@import "./animations.css";
+@import "./utilities.css";
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+    min-height: 100vh;
+}
+
+::selection {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: var(--container-padding);
+}
+
+.section {
+    padding-block: var(--space-9);
+}
+
+@media (max-width: 768px) {
+    .section {
+        padding-block: var(--space-7);
+    }
+}
