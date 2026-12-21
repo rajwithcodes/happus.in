@@ -1,28 +1,46 @@
 const mongoose = require("mongoose");
+const env = require("./env");
+
+const logger = require("../utils/logger");
+
+mongoose.connection.on("connected", () => {
+    logger.info("DATABASE_CONNECTED");
+});
+
+mongoose.connection.on("disconnected", () => {
+    logger.warn("DATABASE_DISCONNECTED");
+});
+
+mongoose.connection.on("reconnected", () => {
+    logger.info("DATABASE_RECONNECTED");
+});
+
+mongoose.connection.on("error", (error) => {
+    logger.error("DATABASE_CONNECTION_ERROR", {
+        errorName: error.name,
+    });
+});
 
 const connectDB = async () => {
     try {
-        if (!process.env.MONGODB_URI) {
-            throw new Error("MONGODB_URI is not configured");
-        }
-
         const connection = await mongoose.connect(
-            process.env.MONGODB_URI,
+            env.MONGODB_URI,
             {
+                dbName: env.MONGODB_DB_NAME,
                 serverSelectionTimeoutMS: 10000,
             }
         );
-
-        console.log("================================");
-        console.log("MongoDB Connected Successfully");
-        console.log(`Host: ${connection.connection.host}`);
-        console.log(`Database: ${connection.connection.name}`);
-        console.log("================================");
+        logger.info("DATABASE_CONNECTION_ESTABLISHED", {
+            database: connection.connection.name,
+        });
 
         return connection;
 
     } catch (error) {
-        console.error("MongoDB Connection Failed:", error.message);
+        logger.error("DATABASE_CONNECTION_FAILED", {
+            errorName: error.name,
+            code: error.code,
+        });
         throw error;
     }
 };
