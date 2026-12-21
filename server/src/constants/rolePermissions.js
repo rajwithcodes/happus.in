@@ -1,0 +1,571 @@
+const { ROLES } = require("./roles");
+
+const {
+    PERMISSIONS: P,
+} = require("./permissions");
+
+const OWNER_PERMISSIONS = Object.freeze([
+    // Dashboard
+    P.DASHBOARD_VIEW,
+
+    // Users
+    P.USERS_VIEW,
+    P.USERS_CREATE,
+    P.USERS_UPDATE,
+    P.USERS_DEACTIVATE,
+
+    // Roles
+    P.ROLES_VIEW,
+    P.ROLES_MANAGE,
+    P.ROLES_ASSIGN,
+
+    // Categories
+    P.CATEGORIES_VIEW,
+    P.CATEGORIES_CREATE,
+    P.CATEGORIES_UPDATE,
+    P.CATEGORIES_DELETE,
+
+    // Menu
+    P.MENU_VIEW,
+    P.MENU_CREATE,
+    P.MENU_UPDATE,
+    P.MENU_DELETE,
+    P.MENU_AVAILABILITY_UPDATE,
+    P.MENU_PRICE_UPDATE,
+
+    // Orders
+    P.ORDERS_VIEW,
+    P.ORDERS_CREATE,
+    P.ORDERS_UPDATE,
+    P.ORDERS_CANCEL,
+    P.ORDERS_STATUS_UPDATE,
+
+    // Kitchen and KOT
+    P.KOT_VIEW,
+    P.KOT_CREATE,
+    P.KOT_STATUS_UPDATE,
+    P.KOT_CANCEL,
+
+    // Tables
+    P.TABLES_VIEW,
+    P.TABLES_CREATE,
+    P.TABLES_UPDATE,
+    P.TABLES_DELETE,
+    P.TABLES_ASSIGN,
+    P.TABLES_TRANSFER,
+    P.TABLES_MERGE,
+
+    // Reservations
+    P.RESERVATIONS_VIEW,
+    P.RESERVATIONS_CREATE,
+    P.RESERVATIONS_UPDATE,
+    P.RESERVATIONS_CANCEL,
+
+    // Billing
+    P.BILLS_VIEW,
+    P.BILLS_CREATE,
+    P.BILLS_UPDATE,
+    P.BILLS_CANCEL,
+    P.BILLS_PRINT,
+    P.BILLS_DISCOUNT_APPLY,
+    P.BILLS_PAID_CORRECT,
+    P.BILLS_EDIT_HISTORY_VIEW,
+
+    // Payments
+    P.PAYMENTS_VIEW,
+    P.PAYMENTS_CREATE,
+    P.PAYMENTS_REFUND,
+
+    // Cash Register
+    P.REGISTER_VIEW,
+    P.REGISTER_OPEN,
+    P.REGISTER_CLOSE,
+
+    // Inventory
+    P.INVENTORY_VIEW,
+    P.INVENTORY_CREATE,
+    P.INVENTORY_UPDATE,
+    P.INVENTORY_ADJUST,
+    P.INVENTORY_WASTAGE_RECORD,
+
+    // Recipes
+    P.RECIPES_VIEW,
+    P.RECIPES_MANAGE,
+
+    // Suppliers
+    P.SUPPLIERS_VIEW,
+    P.SUPPLIERS_CREATE,
+    P.SUPPLIERS_UPDATE,
+
+    // Purchases
+    P.PURCHASES_VIEW,
+    P.PURCHASES_CREATE,
+    P.PURCHASES_UPDATE,
+    P.PURCHASES_APPROVE,
+    P.PURCHASES_CANCEL,
+
+    // Customers
+    P.CUSTOMERS_VIEW,
+    P.CUSTOMERS_CREATE,
+    P.CUSTOMERS_UPDATE,
+    P.CUSTOMERS_EXPORT,
+
+    // Loyalty
+    P.LOYALTY_VIEW,
+    P.LOYALTY_MANAGE,
+    P.LOYALTY_ADJUST,
+
+    // Employees
+    P.EMPLOYEES_VIEW,
+    P.EMPLOYEES_CREATE,
+    P.EMPLOYEES_UPDATE,
+    P.EMPLOYEES_DEACTIVATE,
+
+    // Attendance
+    P.ATTENDANCE_VIEW,
+    P.ATTENDANCE_MARK,
+    P.ATTENDANCE_CORRECT,
+    P.ATTENDANCE_APPROVE,
+
+    // Leaves
+    P.LEAVES_VIEW,
+    P.LEAVES_MANAGE,
+    P.LEAVES_APPROVE,
+
+    // Payroll
+    P.PAYROLL_VIEW,
+    P.PAYROLL_GENERATE,
+    P.PAYROLL_APPROVE,
+    P.PAYROLL_PROCESS,
+
+    // Expenses
+    P.EXPENSES_VIEW,
+    P.EXPENSES_CREATE,
+    P.EXPENSES_UPDATE,
+    P.EXPENSES_APPROVE,
+    P.EXPENSES_CANCEL,
+
+    // Finance
+    P.FINANCE_VIEW,
+    P.FINANCE_MANAGE,
+
+    // Reports
+    P.REPORTS_SALES_VIEW,
+    P.REPORTS_INVENTORY_VIEW,
+    P.REPORTS_FINANCE_VIEW,
+    P.REPORTS_STAFF_VIEW,
+    P.REPORTS_EXPORT,
+
+    // Subscriptions
+    P.SUBSCRIPTIONS_VIEW,
+    P.SUBSCRIPTIONS_MANAGE,
+
+    // Settings
+    P.SETTINGS_VIEW,
+    P.SETTINGS_UPDATE,
+
+    // Audit Logs
+    P.AUDIT_LOGS_VIEW,
+
+    // AI Assistant
+    P.AI_ASSISTANT_VIEW,
+    P.AI_ASSISTANT_MANAGE,
+]);
+const ADMIN_PERMISSIONS = Object.freeze([
+    P.DASHBOARD_VIEW,
+
+    // Users
+    P.USERS_VIEW,
+    P.USERS_CREATE,
+    P.USERS_UPDATE,
+    P.USERS_DEACTIVATE,
+
+    // Roles
+    P.ROLES_VIEW,
+
+    // Categories
+    P.CATEGORIES_VIEW,
+    P.CATEGORIES_CREATE,
+    P.CATEGORIES_UPDATE,
+    P.CATEGORIES_DELETE,
+
+    // Menu
+    P.MENU_VIEW,
+    P.MENU_CREATE,
+    P.MENU_UPDATE,
+    P.MENU_DELETE,
+    P.MENU_AVAILABILITY_UPDATE,
+    P.MENU_PRICE_UPDATE,
+
+    // Orders
+    P.ORDERS_VIEW,
+    P.ORDERS_CREATE,
+    P.ORDERS_UPDATE,
+    P.ORDERS_CANCEL,
+    P.ORDERS_STATUS_UPDATE,
+
+    // Kitchen and KOT
+    P.KOT_VIEW,
+    P.KOT_CREATE,
+    P.KOT_STATUS_UPDATE,
+    P.KOT_CANCEL,
+
+    // Tables
+    P.TABLES_VIEW,
+    P.TABLES_CREATE,
+    P.TABLES_UPDATE,
+    P.TABLES_DELETE,
+    P.TABLES_ASSIGN,
+    P.TABLES_TRANSFER,
+    P.TABLES_MERGE,
+
+    // Reservations
+    P.RESERVATIONS_VIEW,
+    P.RESERVATIONS_CREATE,
+    P.RESERVATIONS_UPDATE,
+    P.RESERVATIONS_CANCEL,
+
+    // Billing
+    P.BILLS_VIEW,
+    P.BILLS_CREATE,
+    P.BILLS_UPDATE,
+    P.BILLS_CANCEL,
+    P.BILLS_PRINT,
+    P.BILLS_DISCOUNT_APPLY,
+    P.BILLS_PAID_CORRECT,
+    P.BILLS_EDIT_HISTORY_VIEW,
+
+    // Payments
+    P.PAYMENTS_VIEW,
+    P.PAYMENTS_CREATE,
+    P.PAYMENTS_REFUND,
+
+    // Cash Register
+    P.REGISTER_VIEW,
+    P.REGISTER_OPEN,
+    P.REGISTER_CLOSE,
+
+    // Inventory
+    P.INVENTORY_VIEW,
+    P.INVENTORY_CREATE,
+    P.INVENTORY_UPDATE,
+    P.INVENTORY_ADJUST,
+    P.INVENTORY_WASTAGE_RECORD,
+
+    // Recipes
+    P.RECIPES_VIEW,
+    P.RECIPES_MANAGE,
+
+    // Suppliers
+    P.SUPPLIERS_VIEW,
+    P.SUPPLIERS_CREATE,
+    P.SUPPLIERS_UPDATE,
+
+    // Purchases
+    P.PURCHASES_VIEW,
+    P.PURCHASES_CREATE,
+    P.PURCHASES_UPDATE,
+    P.PURCHASES_APPROVE,
+    P.PURCHASES_CANCEL,
+
+    // Customers
+    P.CUSTOMERS_VIEW,
+    P.CUSTOMERS_CREATE,
+    P.CUSTOMERS_UPDATE,
+    P.CUSTOMERS_EXPORT,
+
+    // Loyalty
+    P.LOYALTY_VIEW,
+    P.LOYALTY_MANAGE,
+    P.LOYALTY_ADJUST,
+
+    // Employees
+    P.EMPLOYEES_VIEW,
+    P.EMPLOYEES_CREATE,
+    P.EMPLOYEES_UPDATE,
+    P.EMPLOYEES_DEACTIVATE,
+
+    // Attendance
+    P.ATTENDANCE_VIEW,
+    P.ATTENDANCE_MARK,
+    P.ATTENDANCE_CORRECT,
+    P.ATTENDANCE_APPROVE,
+
+    // Leaves
+    P.LEAVES_VIEW,
+    P.LEAVES_MANAGE,
+    P.LEAVES_APPROVE,
+
+    // Payroll
+    P.PAYROLL_VIEW,
+    P.PAYROLL_GENERATE,
+
+    // Expenses
+    P.EXPENSES_VIEW,
+    P.EXPENSES_CREATE,
+    P.EXPENSES_UPDATE,
+    P.EXPENSES_APPROVE,
+    P.EXPENSES_CANCEL,
+
+    // Finance
+    P.FINANCE_VIEW,
+    P.FINANCE_MANAGE,
+
+    // Reports
+    P.REPORTS_SALES_VIEW,
+    P.REPORTS_INVENTORY_VIEW,
+    P.REPORTS_FINANCE_VIEW,
+    P.REPORTS_STAFF_VIEW,
+    P.REPORTS_EXPORT,
+
+    // Subscriptions
+    P.SUBSCRIPTIONS_VIEW,
+    P.SUBSCRIPTIONS_MANAGE,
+
+    // Settings
+    P.SETTINGS_VIEW,
+    P.SETTINGS_UPDATE,
+
+    // Audit Logs
+    P.AUDIT_LOGS_VIEW,
+
+    // AI Assistant
+    P.AI_ASSISTANT_VIEW,
+    P.AI_ASSISTANT_MANAGE,
+]);
+
+const ROLE_PERMISSIONS = Object.freeze({
+
+
+    // Owner
+[ROLES.OWNER]: OWNER_PERMISSIONS,
+
+// Admin
+[ROLES.ADMIN]: ADMIN_PERMISSIONS,
+
+    // Restaurant Manager
+    [ROLES.MANAGER]: Object.freeze([
+        P.DASHBOARD_VIEW,
+
+        P.CATEGORIES_VIEW,
+        P.MENU_VIEW,
+        P.MENU_AVAILABILITY_UPDATE,
+
+        P.ORDERS_VIEW,
+        P.ORDERS_CREATE,
+        P.ORDERS_UPDATE,
+        P.ORDERS_CANCEL,
+        P.ORDERS_STATUS_UPDATE,
+
+        P.KOT_VIEW,
+        P.KOT_CREATE,
+        P.KOT_STATUS_UPDATE,
+        P.KOT_CANCEL,
+
+        P.TABLES_VIEW,
+        P.TABLES_ASSIGN,
+        P.TABLES_TRANSFER,
+        P.TABLES_MERGE,
+
+        P.RESERVATIONS_VIEW,
+        P.RESERVATIONS_CREATE,
+        P.RESERVATIONS_UPDATE,
+        P.RESERVATIONS_CANCEL,
+
+        P.BILLS_VIEW,
+        P.BILLS_CREATE,
+        P.BILLS_UPDATE,
+        P.BILLS_PRINT,
+        P.BILLS_DISCOUNT_APPLY,
+
+        P.PAYMENTS_VIEW,
+        P.REGISTER_VIEW,
+
+        P.INVENTORY_VIEW,
+        P.INVENTORY_WASTAGE_RECORD,
+
+        P.CUSTOMERS_VIEW,
+        P.CUSTOMERS_CREATE,
+        P.CUSTOMERS_UPDATE,
+
+        P.EMPLOYEES_VIEW,
+        P.ATTENDANCE_VIEW,
+        P.ATTENDANCE_APPROVE,
+
+        P.EXPENSES_VIEW,
+        P.EXPENSES_CREATE,
+
+        P.REPORTS_SALES_VIEW,
+        P.REPORTS_INVENTORY_VIEW,
+
+        P.SUBSCRIPTIONS_VIEW,
+    ]),
+
+    // Cashier
+    [ROLES.CASHIER]: Object.freeze([
+        P.CATEGORIES_VIEW,
+        P.MENU_VIEW,
+
+        P.ORDERS_VIEW,
+        P.ORDERS_CREATE,
+        P.ORDERS_UPDATE,
+
+        P.KOT_VIEW,
+        P.KOT_CREATE,
+
+        P.TABLES_VIEW,
+        P.TABLES_ASSIGN,
+
+        P.BILLS_VIEW,
+        P.BILLS_CREATE,
+        P.BILLS_UPDATE,
+        P.BILLS_PRINT,
+        P.BILLS_DISCOUNT_APPLY,
+
+        P.PAYMENTS_VIEW,
+        P.PAYMENTS_CREATE,
+
+        P.REGISTER_VIEW,
+        P.REGISTER_OPEN,
+        P.REGISTER_CLOSE,
+
+        P.CUSTOMERS_VIEW,
+        P.CUSTOMERS_CREATE,
+        P.CUSTOMERS_UPDATE,
+
+        P.LOYALTY_VIEW,
+    ]),
+
+    // Waiter
+    [ROLES.WAITER]: Object.freeze([
+        P.CATEGORIES_VIEW,
+        P.MENU_VIEW,
+
+        P.ORDERS_VIEW,
+        P.ORDERS_CREATE,
+        P.ORDERS_UPDATE,
+
+        P.KOT_VIEW,
+        P.KOT_CREATE,
+
+        P.TABLES_VIEW,
+        P.TABLES_ASSIGN,
+        P.TABLES_TRANSFER,
+
+        P.RESERVATIONS_VIEW,
+    ]),
+
+    // Kitchen Staff
+    [ROLES.KITCHEN_STAFF]: Object.freeze([
+        P.CATEGORIES_VIEW,
+        P.MENU_VIEW,
+        P.MENU_AVAILABILITY_UPDATE,
+
+        P.KOT_VIEW,
+        P.KOT_STATUS_UPDATE,
+
+        P.RECIPES_VIEW,
+        P.INVENTORY_WASTAGE_RECORD,
+    ]),
+
+    // Inventory Manager
+    [ROLES.INVENTORY_MANAGER]: Object.freeze([
+        P.CATEGORIES_VIEW,
+        P.MENU_VIEW,
+
+        P.INVENTORY_VIEW,
+        P.INVENTORY_CREATE,
+        P.INVENTORY_UPDATE,
+        P.INVENTORY_ADJUST,
+        P.INVENTORY_WASTAGE_RECORD,
+
+        P.RECIPES_VIEW,
+        P.RECIPES_MANAGE,
+
+        P.SUPPLIERS_VIEW,
+        P.SUPPLIERS_CREATE,
+        P.SUPPLIERS_UPDATE,
+
+        P.PURCHASES_VIEW,
+        P.PURCHASES_CREATE,
+        P.PURCHASES_UPDATE,
+
+        P.REPORTS_INVENTORY_VIEW,
+    ]),
+
+    // Accountant
+    [ROLES.ACCOUNTANT]: Object.freeze([
+        P.DASHBOARD_VIEW,
+
+        P.BILLS_VIEW,
+        P.BILLS_PRINT,
+
+        P.PAYMENTS_VIEW,
+        P.REGISTER_VIEW,
+
+        P.PURCHASES_VIEW,
+        P.SUPPLIERS_VIEW,
+
+        P.PAYROLL_VIEW,
+
+        P.EXPENSES_VIEW,
+        P.EXPENSES_CREATE,
+        P.EXPENSES_UPDATE,
+
+        P.FINANCE_VIEW,
+        P.FINANCE_MANAGE,
+
+        P.REPORTS_SALES_VIEW,
+        P.REPORTS_FINANCE_VIEW,
+        P.REPORTS_EXPORT,
+    ]),
+
+    // HR Manager
+    [ROLES.HR_MANAGER]: Object.freeze([
+        P.EMPLOYEES_VIEW,
+        P.EMPLOYEES_CREATE,
+        P.EMPLOYEES_UPDATE,
+        P.EMPLOYEES_DEACTIVATE,
+
+        P.ATTENDANCE_VIEW,
+        P.ATTENDANCE_MARK,
+        P.ATTENDANCE_CORRECT,
+        P.ATTENDANCE_APPROVE,
+
+        P.LEAVES_VIEW,
+        P.LEAVES_MANAGE,
+        P.LEAVES_APPROVE,
+
+        P.PAYROLL_VIEW,
+        P.PAYROLL_GENERATE,
+
+        P.REPORTS_STAFF_VIEW,
+    ]),
+
+    // Customer
+    [ROLES.CUSTOMER]: Object.freeze([
+        P.CATEGORIES_VIEW,
+        P.MENU_VIEW,
+
+        P.PROFILE_SELF_VIEW,
+        P.PROFILE_SELF_UPDATE,
+
+        P.ORDERS_SELF_VIEW,
+        P.ORDERS_SELF_CREATE,
+        P.ORDERS_SELF_CANCEL,
+
+        P.RESERVATIONS_SELF_VIEW,
+        P.RESERVATIONS_SELF_CREATE,
+        P.RESERVATIONS_SELF_CANCEL,
+
+        P.LOYALTY_SELF_VIEW,
+
+        P.SUBSCRIPTIONS_SELF_VIEW,
+        P.SUBSCRIPTIONS_SELF_CREATE,
+        P.SUBSCRIPTIONS_SELF_CANCEL,
+    ]),
+});
+
+module.exports = {
+    ROLE_PERMISSIONS,
+};

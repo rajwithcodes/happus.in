@@ -15,6 +15,9 @@ const requestId = require("./middleware/requestId.middleware");
 const requestLogger = require(
     "./middleware/requestLogger.middleware"
 );
+const csrfProtection = require(
+    "./middleware/csrf.middleware"
+);
 
 const healthRoutes = require("./routes/health.routes");
 
@@ -50,6 +53,8 @@ app.use(
 app.use("/api/health", healthRoutes);
 // General API Rate Limiting
 app.use("/api", apiLimiter);
+// CSRF Protection Middleware
+app.use("/api", csrfProtection);
 
 // Request Parsing
 app.use(express.json({ limit: "1mb" }));

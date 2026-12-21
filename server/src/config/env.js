@@ -49,6 +49,36 @@ const envSchema = z.object({
         }, "CLIENT_URL must be a valid HTTP or HTTPS origin")
         .default("http://localhost:5173"),
 
+            // Authentication configuration
+    JWT_ACCESS_SECRET: z
+        .string()
+        .regex(
+            /^[a-fA-F0-9]{64}$/,
+            "JWT_ACCESS_SECRET must contain exactly 64 hexadecimal characters"
+        ),
+
+    JWT_ACCESS_EXPIRES_IN: z
+        .string()
+        .regex(
+            /^(?:[1-9]|1[0-5])m$/,
+            "Access token expiry must be between 1m and 15m"
+        )
+        .default("15m"),
+
+    REFRESH_TOKEN_EXPIRES_DAYS: z.coerce
+        .number()
+        .int()
+        .min(1)
+        .max(30)
+        .default(7),
+
+    BCRYPT_SALT_ROUNDS: z.coerce
+        .number()
+        .int()
+        .min(10)
+        .max(14)
+        .default(12),
+
 }).superRefine((config, ctx) => {
 
     const expectedDatabaseNames = {
