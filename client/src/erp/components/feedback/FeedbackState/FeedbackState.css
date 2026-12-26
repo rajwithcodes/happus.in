@@ -1,0 +1,281 @@
+/* ==============================================
+   Base Feedback State
+============================================== */
+
+.erp-root .erp-feedback-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--erp-space-4);
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    min-height: var(--erp-feedback-min-height);
+
+    padding: var(--erp-feedback-padding);
+
+    font-family: var(--erp-font-family);
+
+    text-align: center;
+}
+
+
+/* ==============================================
+   Size Variants
+============================================== */
+
+.erp-root .erp-feedback-state--sm {
+    --erp-feedback-min-height: 180px;
+    --erp-feedback-padding: var(--erp-space-4);
+    --erp-feedback-icon-size: 44px;
+    --erp-feedback-symbol-size: 22px;
+    --erp-feedback-title-size: var(--erp-text-md);
+}
+
+.erp-root .erp-feedback-state--md {
+    --erp-feedback-min-height: 280px;
+    --erp-feedback-padding: var(--erp-space-8);
+    --erp-feedback-icon-size: 64px;
+    --erp-feedback-symbol-size: 30px;
+    --erp-feedback-title-size: var(--erp-text-xl);
+}
+
+.erp-root .erp-feedback-state--lg {
+    --erp-feedback-min-height: 380px;
+    --erp-feedback-padding: var(--erp-space-10);
+    --erp-feedback-icon-size: 80px;
+    --erp-feedback-symbol-size: 38px;
+    --erp-feedback-title-size: var(--erp-text-2xl);
+}
+
+
+/* ==============================================
+   Semantic Variants
+============================================== */
+
+.erp-root .erp-feedback-state--neutral {
+    --erp-feedback-icon-bg: var(--erp-neutral-bg);
+    --erp-feedback-icon-color: var(--erp-neutral);
+}
+
+.erp-root .erp-feedback-state--danger {
+    --erp-feedback-icon-bg: var(--erp-danger-bg);
+    --erp-feedback-icon-color: var(--erp-danger);
+}
+
+.erp-root .erp-feedback-state--warning {
+    --erp-feedback-icon-bg: var(--erp-warning-bg);
+    --erp-feedback-icon-color: var(--erp-warning);
+}
+
+.erp-root .erp-feedback-state--info {
+    --erp-feedback-icon-bg: var(--erp-info-bg);
+    --erp-feedback-icon-color: var(--erp-info);
+}
+
+
+/* ==============================================
+   Bordered Layout
+============================================== */
+
+.erp-root .erp-feedback-state--bordered {
+    background-color: var(--erp-surface);
+
+    border: 1px solid var(--erp-border);
+    border-radius: var(--erp-radius-lg);
+}
+
+
+/* ==============================================
+   Full Height Layout
+============================================== */
+
+.erp-root .erp-feedback-state--full-height {
+    flex: 1 1 auto;
+
+    min-height: max(var(--erp-feedback-min-height),
+            50dvh);
+}
+
+
+/* ==============================================
+   Feedback Icon
+============================================== */
+
+.erp-root .erp-feedback-state__icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--erp-feedback-icon-size);
+    height: var(--erp-feedback-icon-size);
+
+    flex-shrink: 0;
+
+    background-color: var(--erp-feedback-icon-bg);
+    color: var(--erp-feedback-icon-color);
+
+    border-radius: var(--erp-radius-xl);
+}
+
+.erp-root .erp-feedback-state__icon {
+    width: var(--erp-feedback-symbol-size);
+    height: var(--erp-feedback-symbol-size);
+
+    flex-shrink: 0;
+
+    stroke-width: 1.75;
+}
+
+
+/* ==============================================
+   Message
+============================================== */
+
+.erp-root .erp-feedback-state__message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: var(--erp-space-2);
+
+    width: 100%;
+    min-width: 0;
+    max-width: 440px;
+}
+
+
+/* ==============================================
+   Typography
+============================================== */
+
+.erp-root .erp-feedback-state__title {
+    color: var(--erp-text-primary);
+
+    font-family: var(--erp-font-family);
+
+    font-size: var(--erp-feedback-title-size);
+    font-weight: var(--erp-weight-semibold);
+    line-height: var(--erp-leading-tight);
+
+    overflow-wrap: anywhere;
+}
+
+.erp-root .erp-feedback-state__description {
+    color: var(--erp-text-secondary);
+
+    font-size: var(--erp-text-sm);
+    line-height: var(--erp-leading-relaxed);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================================
+   Additional Content
+============================================== */
+
+.erp-root .erp-feedback-state__content {
+    width: 100%;
+    min-width: 0;
+    max-width: 480px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================================
+   Actions
+============================================== */
+
+.erp-root .erp-feedback-state__actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: var(--erp-space-3);
+
+    width: 100%;
+    min-width: 0;
+    max-width: 440px;
+
+    margin-top: var(--erp-space-1);
+}
+
+
+/* ==============================================
+   Mobile Layout
+============================================== */
+
+@media (max-width: 767px) {
+
+    .erp-root .erp-feedback-state--md {
+        --erp-feedback-padding: var(--erp-space-5);
+        --erp-feedback-min-height: 240px;
+    }
+
+    .erp-root .erp-feedback-state--lg {
+        --erp-feedback-padding: var(--erp-space-6);
+        --erp-feedback-min-height: 300px;
+        --erp-feedback-icon-size: 64px;
+        --erp-feedback-symbol-size: 30px;
+        --erp-feedback-title-size: var(--erp-text-xl);
+    }
+
+}
+
+@media (max-width: 479px) {
+
+    .erp-root .erp-feedback-state {
+        gap: var(--erp-space-3);
+    }
+
+    .erp-root .erp-feedback-state__actions {
+        flex-direction: column;
+        align-items: stretch;
+
+        max-width: 280px;
+    }
+
+    .erp-root .erp-feedback-state__actions>.erp-button {
+        width: 100%;
+    }
+
+}
+
+
+/* ==============================================
+   Short Landscape Screens
+============================================== */
+
+@media (max-height: 480px) {
+
+    .erp-root .erp-feedback-state {
+        min-height: 0;
+
+        padding: var(--erp-space-4);
+    }
+
+}
+
+
+/* ==============================================
+   High Contrast Mode
+============================================== */
+
+@media (forced-colors: active) {
+
+    .erp-root .erp-feedback-state__icon-wrapper {
+        border: 1px solid CanvasText;
+    }
+
+    .erp-root .erp-feedback-state--bordered {
+        border: 1px solid CanvasText;
+    }
+
+}

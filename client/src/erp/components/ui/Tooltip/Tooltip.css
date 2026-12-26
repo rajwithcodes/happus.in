@@ -1,0 +1,121 @@
+/* ==============================================
+   Tooltip Trigger
+============================================== */
+
+.erp-root .erp-tooltip-trigger {
+    display: inline-flex;
+    align-items: center;
+
+    min-width: 0;
+    max-width: 100%;
+
+    vertical-align: middle;
+}
+
+
+/* ==============================================
+   Tooltip Container
+============================================== */
+
+.erp-root .erp-tooltip {
+    position: fixed;
+
+    z-index: var(--erp-z-toast);
+
+    width: max-content;
+
+    max-width: min(280px,
+            calc(100vw - 16px));
+
+    padding:
+        var(--erp-space-2) var(--erp-space-3);
+
+    background-color: var(--erp-sidebar-bg);
+    color: var(--erp-text-inverse);
+
+    border: 1px solid var(--erp-sidebar-border);
+    border-radius: var(--erp-radius-md);
+
+    box-shadow: var(--erp-shadow-md);
+
+    font-family: var(--erp-font-family);
+
+    font-size: var(--erp-text-xs);
+    font-weight: var(--erp-weight-medium);
+
+    line-height: var(--erp-leading-normal);
+
+    text-align: left;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+
+    pointer-events: auto;
+
+    animation:
+        erp-tooltip-enter var(--erp-duration-fast) var(--erp-ease-enter);
+}
+
+
+/* ==============================================
+   Entry Animation
+============================================== */
+
+@keyframes erp-tooltip-enter {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* ==============================================
+   Mobile Layout
+============================================== */
+
+@media (max-width: 479px) {
+
+    .erp-root .erp-tooltip {
+        max-width: min(240px,
+                calc(100vw - 16px));
+
+        font-size: var(--erp-text-sm);
+    }
+
+}
+
+
+/* ==============================================
+   Reduced Motion
+============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .erp-root .erp-tooltip {
+        animation: none;
+    }
+
+}
+
+
+/* ==============================================
+   High Contrast Mode
+============================================== */
+
+@media (forced-colors: active) {
+
+    .erp-root .erp-tooltip {
+        background-color: Canvas;
+        color: CanvasText;
+
+        border: 1px solid CanvasText;
+
+        box-shadow: none;
+    }
+
+}

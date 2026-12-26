@@ -68,11 +68,40 @@ const orderLimiter = createLimiter({
     message: "Too many order requests. Please try again later.",
     code: "ORDER_RATE_LIMIT_EXCEEDED",
 });
+const refreshLimiter = createLimiter({
+    windowMs: 15 * 60 * 1000,
+    limit: 60,
+    message: "Too many session refresh requests. Please try again later.",
+    code: "REFRESH_RATE_LIMIT_EXCEEDED",
+});
+// Logout Protection
+const logoutLimiter = createLimiter({
+    windowMs: 15 * 60 * 1000,
+    limit: 60,
+    message: "Too many logout requests. Please try again later.",
+    code: "LOGOUT_RATE_LIMIT_EXCEEDED",
+});
+// ==================================================
+// Logout all devices rate limiter
+// ==================================================
 
+const logoutAllLimiter = createLimiter({
+    windowMs: 15 * 60 * 1000,
+
+    limit: 10,
+
+    message:
+        "Too many logout-all requests. Please try again later.",
+
+    code: "LOGOUT_ALL_RATE_LIMIT_EXCEEDED",
+});
 module.exports = {
     apiLimiter,
     authLimiter,
     otpSendLimiter,
     otpVerifyLimiter,
     orderLimiter,
+    refreshLimiter,
+    logoutLimiter,
+    logoutAllLimiter,
 };

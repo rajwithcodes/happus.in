@@ -1,0 +1,160 @@
+/* ==============================================
+   Radio Container
+============================================== */
+
+.erp-root .erp-radio {
+    display: flex;
+    flex-direction: column;
+
+    width: fit-content;
+    max-width: 100%;
+    min-width: 0;
+}
+
+
+/* ==============================================
+   Radio Label
+============================================== */
+
+.erp-root .erp-radio__label {
+    display: flex;
+    align-items: flex-start;
+
+    gap: var(--erp-space-3);
+
+    min-height: var(--erp-control-sm);
+    padding-block: var(--erp-space-2);
+
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+
+/* ==============================================
+   Native Radio
+============================================== */
+
+.erp-root .erp-radio__input {
+    appearance: auto;
+
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+
+    accent-color: var(--erp-brand-text);
+
+    cursor: pointer;
+}
+
+
+/* ==============================================
+   Label Text
+============================================== */
+
+.erp-root .erp-radio__text {
+    min-width: 0;
+
+    color: var(--erp-text-primary);
+
+    font-size: var(--erp-text-sm);
+    font-weight: var(--erp-weight-medium);
+    line-height: var(--erp-leading-normal);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================================
+   Keyboard Focus
+============================================== */
+
+.erp-root .erp-radio__input:focus-visible {
+    outline: 2px solid var(--erp-border-focus);
+    outline-offset: 3px;
+}
+
+
+/* ==============================================
+   Description
+============================================== */
+
+.erp-root .erp-radio__description {
+    padding-inline-start: 32px;
+
+    color: var(--erp-text-muted);
+
+    font-size: var(--erp-text-xs);
+    line-height: var(--erp-leading-normal);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================================
+   Disabled State
+============================================== */
+
+.erp-root .erp-radio--disabled .erp-radio__label,
+.erp-root .erp-radio--disabled .erp-radio__input {
+    cursor: not-allowed;
+}
+
+.erp-root .erp-radio--disabled .erp-radio__text {
+    color: var(--erp-text-disabled);
+}
+
+
+/* ==============================================
+   Radio Group
+============================================== */
+
+.erp-root .erp-radio-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--erp-space-2);
+
+    min-width: 0;
+
+    border: none;
+}
+
+.erp-root .erp-radio-group__legend {
+    margin-bottom: var(--erp-space-2);
+
+    color: var(--erp-text-primary);
+
+    font-size: var(--erp-text-sm);
+    font-weight: var(--erp-weight-semibold);
+}
+
+.erp-root .erp-radio-group--horizontal {
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    column-gap: var(--erp-space-6);
+}
+
+
+/* ==============================================
+   Mobile and Touchscreen
+============================================== */
+
+@media (pointer: coarse),
+(max-width: 767px) {
+
+    .erp-root .erp-radio__label {
+        min-height: var(--erp-control-md);
+        padding-block: 12px;
+    }
+
+}
+
+@media (max-width: 599px) {
+
+    .erp-root .erp-radio-group--horizontal {
+        flex-direction: column;
+    }
+
+}

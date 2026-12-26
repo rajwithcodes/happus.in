@@ -1,0 +1,389 @@
+/* ==============================================
+   Native Dialog Foundation
+============================================== */
+
+.erp-root .erp-modal {
+    position: fixed;
+
+    inset: 0;
+
+    width: calc(100% - 32px);
+    max-width: var(--erp-modal-width);
+
+    height: fit-content;
+
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+
+    margin: auto;
+    padding: 0;
+
+    overflow: hidden;
+
+    background-color: var(--erp-surface);
+    color: var(--erp-text-primary);
+
+    border: 1px solid var(--erp-border);
+    border-radius: var(--erp-radius-xl);
+
+    box-shadow: var(--erp-shadow-xl);
+
+    font-family: var(--erp-font-family);
+}
+
+.erp-root .erp-modal:not([open]) {
+    display: none;
+}
+
+.erp-root .erp-modal[open] {
+    display: flex;
+}
+
+
+/* ==============================================
+   Modal Backdrop
+============================================== */
+
+.erp-root .erp-modal::backdrop {
+    background-color: rgba(15, 23, 42, 0.55);
+}
+
+.erp-root .erp-modal[open]::backdrop {
+    animation: erp-modal-backdrop-enter 180ms ease-out both;
+}
+
+
+/* ==============================================
+   Modal Sizes
+============================================== */
+
+.erp-root .erp-modal--sm {
+    --erp-modal-width: 400px;
+}
+
+.erp-root .erp-modal--md {
+    --erp-modal-width: 560px;
+}
+
+.erp-root .erp-modal--lg {
+    --erp-modal-width: 800px;
+}
+
+.erp-root .erp-modal--xl {
+    --erp-modal-width: 1120px;
+}
+
+.erp-root .erp-modal--full {
+    --erp-modal-width: 1920px;
+}
+
+
+/* ==============================================
+   Modal Panel
+============================================== */
+
+.erp-root .erp-modal__panel {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    max-height: inherit;
+
+    overflow: hidden;
+}
+
+
+/* ==============================================
+   Modal Header
+============================================== */
+
+.erp-root .erp-modal__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: var(--erp-space-3);
+
+    flex-shrink: 0;
+
+    padding: var(--erp-space-5);
+
+    border-bottom: 1px solid var(--erp-border);
+}
+
+.erp-root .erp-modal__heading {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    gap: var(--erp-space-1);
+
+    min-width: 0;
+}
+
+
+/* ==============================================
+   Modal Typography
+============================================== */
+
+.erp-root .erp-modal__title {
+    font-family: var(--erp-font-family);
+
+    font-size: var(--erp-text-xl);
+    font-weight: var(--erp-weight-semibold);
+    line-height: var(--erp-leading-tight);
+
+    color: var(--erp-text-primary);
+
+    overflow-wrap: anywhere;
+}
+
+.erp-root .erp-modal__description {
+    font-size: var(--erp-text-sm);
+    line-height: var(--erp-leading-normal);
+
+    color: var(--erp-text-secondary);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================================
+   Close Button
+============================================== */
+
+.erp-root .erp-modal__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    padding: 0;
+
+    background-color: transparent;
+    color: var(--erp-text-secondary);
+
+    border: none;
+    border-radius: var(--erp-radius-md);
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+
+    transition:
+        background-color var(--erp-duration-fast),
+        color var(--erp-duration-fast);
+}
+
+.erp-root .erp-modal__close svg {
+    width: 20px;
+    height: 20px;
+}
+
+.erp-root .erp-modal__close:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.erp-root .erp-modal__close:focus-visible {
+    outline: 2px solid var(--erp-border-focus);
+    outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .erp-root .erp-modal__close:not(:disabled):hover {
+        background-color: var(--erp-surface-active);
+        color: var(--erp-text-primary);
+    }
+
+}
+
+
+/* ==============================================
+   Scrollable Content
+============================================== */
+
+.erp-root .erp-modal__content {
+    flex: 1 1 auto;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    padding: var(--erp-space-5);
+
+    overflow: auto;
+
+    overscroll-behavior: contain;
+
+    scrollbar-gutter: stable;
+}
+
+
+/* ==============================================
+   Modal Footer
+============================================== */
+
+.erp-root .erp-modal__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: var(--erp-space-3);
+
+    flex-shrink: 0;
+
+    padding: var(--erp-space-4) var(--erp-space-5);
+
+    border-top: 1px solid var(--erp-border);
+
+    background-color: var(--erp-surface);
+}
+
+
+/* ==============================================
+   Modal Entry Animation
+============================================== */
+
+.erp-root .erp-modal--center[open] {
+    animation: erp-modal-enter 180ms var(--erp-ease-enter) both;
+}
+
+@keyframes erp-modal-enter {
+
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+@keyframes erp-modal-backdrop-enter {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* ==============================================
+   Mobile and Touchscreen
+============================================== */
+
+@media (pointer: coarse),
+(max-width: 767px) {
+
+    .erp-root .erp-modal__close {
+        width: 44px;
+        height: 44px;
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    .erp-root .erp-modal {
+        width: calc(100% - 24px);
+
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+    }
+
+    .erp-root .erp-modal__header,
+    .erp-root .erp-modal__content {
+        padding: var(--erp-space-4);
+    }
+
+    .erp-root .erp-modal__footer {
+        padding: var(--erp-space-3) var(--erp-space-4);
+    }
+
+}
+
+@media (max-width: 479px) {
+
+    .erp-root .erp-modal__title {
+        font-size: var(--erp-text-lg);
+    }
+
+    .erp-root .erp-modal__footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .erp-root .erp-modal__footer>.erp-button {
+        width: 100%;
+    }
+
+}
+
+
+/* ==============================================
+   Short Landscape Screens
+============================================== */
+
+@media (max-height: 480px) {
+
+    .erp-root .erp-modal__header,
+    .erp-root .erp-modal__content,
+    .erp-root .erp-modal__footer {
+        padding: var(--erp-space-3);
+    }
+
+}
+
+
+/* ==============================================
+   Reduced Motion
+============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .erp-root .erp-modal[open],
+    .erp-root .erp-modal[open]::backdrop {
+        animation: none;
+    }
+
+    .erp-root .erp-modal__close {
+        transition: none;
+    }
+
+}
+
+
+/* ==============================================
+   High Contrast Mode
+============================================== */
+
+@media (forced-colors: active) {
+
+    .erp-root .erp-modal {
+        border: 2px solid CanvasText;
+        box-shadow: none;
+    }
+
+    .erp-root .erp-modal__close {
+        border: 1px solid ButtonText;
+    }
+
+}

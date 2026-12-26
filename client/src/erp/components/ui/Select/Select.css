@@ -1,0 +1,331 @@
+/* ==============================================
+   Field Container
+============================================== */
+
+.erp-root .erp-select {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--erp-space-2);
+
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* ==============================================
+   Label
+============================================== */
+
+.erp-root .erp-select__label {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+
+    gap: var(--erp-space-1);
+
+    color: var(--erp-text-primary);
+
+    font-size: var(--erp-text-sm);
+    font-weight: var(--erp-weight-medium);
+    line-height: var(--erp-leading-normal);
+
+    overflow-wrap: anywhere;
+}
+
+.erp-root .erp-select__required {
+    color: var(--erp-danger);
+}
+
+
+/* ==============================================
+   Select Control
+============================================== */
+
+.erp-root .erp-select__control {
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+
+    background-color: var(--erp-surface);
+
+    border: 1px solid var(--erp-border-strong);
+    border-radius: var(--erp-radius-md);
+
+    transition:
+        background-color var(--erp-duration-fast) var(--erp-ease-standard),
+
+        border-color var(--erp-duration-fast) var(--erp-ease-standard),
+
+        box-shadow var(--erp-duration-normal) var(--erp-ease-standard);
+}
+
+
+/* ==============================================
+   Native Select
+============================================== */
+
+.erp-root .erp-select__element {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    padding-block: 10px;
+    padding-inline-start: var(--erp-space-3);
+    padding-inline-end: 40px;
+
+    background-color: transparent;
+    color: var(--erp-text-primary);
+
+    border: none;
+    border-radius: inherit;
+
+    font-family: var(--erp-font-family);
+    font-size: var(--erp-text-sm);
+    font-weight: var(--erp-weight-regular);
+    line-height: var(--erp-leading-normal);
+
+    text-overflow: ellipsis;
+
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.erp-root .erp-select__element:focus-visible {
+    outline: none;
+}
+
+.erp-root .erp-select__element option {
+    background-color: var(--erp-surface);
+    color: var(--erp-text-primary);
+}
+
+.erp-root .erp-select__element:has(option[value=""]:checked) {
+    color: var(--erp-text-muted);
+}
+
+
+/* ==============================================
+   Sizes
+============================================== */
+
+.erp-root .erp-select--sm .erp-select__element {
+    min-height: var(--erp-control-sm);
+    padding-block: 6px;
+
+    font-size: var(--erp-text-xs);
+}
+
+.erp-root .erp-select--md .erp-select__element {
+    min-height: var(--erp-control-md);
+}
+
+.erp-root .erp-select--lg .erp-select__element {
+    min-height: var(--erp-control-lg);
+
+    font-size: var(--erp-text-md);
+}
+
+
+/* ==============================================
+   Leading Icon
+============================================== */
+
+.erp-root .erp-select__leading-icon {
+    position: absolute;
+
+    inset-inline-start: var(--erp-space-3);
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: var(--erp-icon-md);
+    height: var(--erp-icon-md);
+
+    color: var(--erp-text-muted);
+
+    pointer-events: none;
+}
+
+.erp-root .erp-select__element--with-icon {
+    padding-inline-start: 40px;
+}
+
+
+/* ==============================================
+   Trailing Indicators
+============================================== */
+
+.erp-root .erp-select__indicators {
+    position: absolute;
+
+    inset-inline-end: var(--erp-space-3);
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+
+    gap: var(--erp-space-2);
+
+    pointer-events: none;
+}
+
+.erp-root .erp-select__chevron {
+    width: var(--erp-icon-sm);
+    height: var(--erp-icon-sm);
+
+    color: var(--erp-text-muted);
+}
+
+.erp-root .erp-select__error-icon {
+    width: var(--erp-icon-sm);
+    height: var(--erp-icon-sm);
+
+    color: var(--erp-danger);
+}
+
+
+/* ==============================================
+   Hover
+============================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .erp-root .erp-select:not(.erp-select--disabled):not(.erp-select--error) .erp-select__control:hover {
+        border-color: var(--erp-text-muted);
+    }
+
+}
+
+
+/* ==============================================
+   Focus
+============================================== */
+
+.erp-root .erp-select__control:focus-within {
+    border-color: var(--erp-border-focus);
+    box-shadow: var(--erp-focus-ring);
+}
+
+
+/* ==============================================
+   Validation Error
+============================================== */
+
+.erp-root .erp-select--error .erp-select__control {
+    border-color: var(--erp-danger);
+}
+
+.erp-root .erp-select--error .erp-select__element {
+    padding-inline-end: 64px;
+}
+
+.erp-root .erp-select--error .erp-select__control:focus-within {
+    border-color: var(--erp-danger);
+
+    box-shadow:
+        0 0 0 3px rgba(185, 28, 28, 0.12);
+}
+
+
+/* ==============================================
+   Helper and Error Messages
+============================================== */
+
+.erp-root .erp-select__helper,
+.erp-root .erp-select__error {
+    font-size: var(--erp-text-xs);
+    line-height: var(--erp-leading-normal);
+
+    overflow-wrap: anywhere;
+}
+
+.erp-root .erp-select__helper {
+    color: var(--erp-text-muted);
+}
+
+.erp-root .erp-select__error {
+    color: var(--erp-danger);
+}
+
+
+/* ==============================================
+   Disabled State
+============================================== */
+
+.erp-root .erp-select--disabled .erp-select__control {
+    background-color: var(--erp-surface-disabled);
+    border-color: var(--erp-border);
+}
+
+.erp-root .erp-select--disabled .erp-select__element {
+    color: var(--erp-text-disabled);
+    cursor: not-allowed;
+
+    opacity: 1;
+}
+
+.erp-root .erp-select--disabled .erp-select__label {
+    color: var(--erp-text-muted);
+}
+
+
+/* ==============================================
+   Mobile and Touchscreen
+============================================== */
+
+@media (pointer: coarse),
+(max-width: 767px) {
+
+    .erp-root .erp-select--sm .erp-select__element {
+        min-height: var(--erp-control-md);
+    }
+
+    .erp-root .erp-select .erp-select__element {
+        font-size: 1rem;
+    }
+
+}
+
+
+/* ==============================================
+   Reduced Motion
+============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .erp-root .erp-select__control {
+        transition: none;
+    }
+
+}
+
+
+/* ==============================================
+   High Contrast Mode
+============================================== */
+
+@media (forced-colors: active) {
+
+    .erp-root .erp-select__element {
+        appearance: auto;
+        padding-inline-end: var(--erp-space-3);
+    }
+
+    .erp-root .erp-select__indicators {
+        display: none;
+    }
+
+    .erp-root .erp-select__control:focus-within {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+    }
+
+}

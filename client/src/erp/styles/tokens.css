@@ -1,0 +1,273 @@
+.erp-root {
+    /* ==========================================
+       Brand
+    ========================================== */
+
+    --erp-brand: #b28b30;
+    --erp-brand-hover: #967323;
+    --erp-brand-light: #f8f1df;
+    --erp-brand-text: #765a19;
+
+
+    /* ==========================================
+       Workspace
+    ========================================== */
+
+    --erp-bg: #f5f6f8;
+    --erp-surface: #ffffff;
+    --erp-surface-hover: #f8fafc;
+    --erp-surface-active: #eef1f5;
+    --erp-surface-disabled: #f1f3f5;
+
+
+    /* ==========================================
+       Sidebar
+    ========================================== */
+
+    --erp-sidebar-bg: #17191e;
+    --erp-sidebar-surface: #23262d;
+    --erp-sidebar-hover: #292d35;
+    --erp-sidebar-active: #383225;
+
+    --erp-sidebar-text: #e4e4e7;
+    --erp-sidebar-muted: #a1a1aa;
+    --erp-sidebar-active-text: #e9ce7b;
+    --erp-sidebar-border: #30333b;
+
+
+    /* ==========================================
+       Text
+    ========================================== */
+
+    --erp-text-primary: #18181b;
+    --erp-text-secondary: #475569;
+    --erp-text-muted: #64748b;
+    --erp-text-disabled: #94a3b8;
+    --erp-text-inverse: #ffffff;
+
+
+    /* ==========================================
+       Borders
+    ========================================== */
+
+    --erp-border: #e2e8f0;
+    --erp-border-strong: #cbd5e1;
+    --erp-border-focus: #967323;
+
+
+    /* ==========================================
+       Semantic Status Colors
+    ========================================== */
+
+    --erp-success: #15803d;
+    --erp-success-bg: #f0fdf4;
+    --erp-success-border: #bbf7d0;
+
+    --erp-danger: #b91c1c;
+    --erp-danger-bg: #fef2f2;
+    --erp-danger-border: #fecaca;
+
+    --erp-warning: #a16207;
+    --erp-warning-bg: #fffbeb;
+    --erp-warning-border: #fde68a;
+
+    --erp-info: #1d4ed8;
+    --erp-info-bg: #eff6ff;
+    --erp-info-border: #bfdbfe;
+
+    --erp-neutral: #475569;
+    --erp-neutral-bg: #f1f5f9;
+
+
+    /* ==========================================
+       Typography
+    ========================================== */
+
+    --erp-font-family: "Inter", Arial, sans-serif;
+
+    --erp-font-mono:
+        "JetBrains Mono",
+        Consolas,
+        monospace;
+
+    --erp-text-xs: 0.75rem;
+    --erp-text-sm: 0.875rem;
+    --erp-text-base: 0.9375rem;
+    --erp-text-md: 1rem;
+    --erp-text-lg: 1.125rem;
+    --erp-text-xl: 1.25rem;
+    --erp-text-2xl: 1.5rem;
+    --erp-text-3xl: 1.875rem;
+    --erp-text-4xl: 2.25rem;
+
+    --erp-weight-regular: 400;
+    --erp-weight-medium: 500;
+    --erp-weight-semibold: 600;
+    --erp-weight-bold: 700;
+
+    --erp-leading-tight: 1.2;
+    --erp-leading-normal: 1.5;
+    --erp-leading-relaxed: 1.65;
+
+
+    /* ==========================================
+       Spacing — 4px Base Grid
+    ========================================== */
+
+    --erp-space-0: 0;
+    --erp-space-1: 4px;
+    --erp-space-2: 8px;
+    --erp-space-3: 12px;
+    --erp-space-4: 16px;
+    --erp-space-5: 20px;
+    --erp-space-6: 24px;
+    --erp-space-7: 28px;
+    --erp-space-8: 32px;
+    --erp-space-10: 40px;
+    --erp-space-12: 48px;
+    --erp-space-16: 64px;
+
+
+    /* ==========================================
+       Border Radius
+    ========================================== */
+
+    --erp-radius-xs: 4px;
+    --erp-radius-sm: 6px;
+    --erp-radius-md: 8px;
+    --erp-radius-lg: 12px;
+    --erp-radius-xl: 16px;
+    --erp-radius-2xl: 24px;
+    --erp-radius-full: 9999px;
+
+
+    /* ==========================================
+       Elevation
+    ========================================== */
+
+    --erp-shadow-xs:
+        0 1px 2px rgba(15, 23, 42, 0.04);
+
+    --erp-shadow-sm:
+        0 2px 6px rgba(15, 23, 42, 0.06);
+
+    --erp-shadow-md:
+        0 4px 16px rgba(15, 23, 42, 0.08);
+
+    --erp-shadow-lg:
+        0 12px 32px rgba(15, 23, 42, 0.12);
+
+    --erp-shadow-xl:
+        0 24px 64px rgba(15, 23, 42, 0.16);
+
+    --erp-focus-ring:
+        0 0 0 3px rgba(150, 115, 35, 0.18);
+
+
+    /* ==========================================
+       Layout
+    ========================================== */
+
+    --erp-sidebar-width: 256px;
+    --erp-sidebar-collapsed-width: 76px;
+
+    --erp-header-height: 64px;
+
+    --erp-page-padding: 24px;
+    --erp-content-gap: 24px;
+
+    --erp-content-max-width: 1920px;
+
+
+    /* ==========================================
+       Interactive Control Sizes
+    ========================================== */
+
+    --erp-control-sm: 36px;
+    --erp-control-md: 44px;
+    --erp-control-lg: 48px;
+
+    --erp-icon-sm: 16px;
+    --erp-icon-md: 20px;
+    --erp-icon-lg: 24px;
+
+
+    /* ==========================================
+       Motion
+    ========================================== */
+
+    --erp-duration-fast: 120ms;
+    --erp-duration-normal: 180ms;
+    --erp-duration-slow: 250ms;
+
+    --erp-ease-standard:
+        cubic-bezier(0.2, 0, 0, 1);
+
+    --erp-ease-enter:
+        cubic-bezier(0, 0, 0.2, 1);
+
+    --erp-ease-exit:
+        cubic-bezier(0.4, 0, 1, 1);
+
+
+    /* ==========================================
+       Z-index
+    ========================================== */
+
+    --erp-z-base: 1;
+    --erp-z-sticky: 20;
+    --erp-z-header: 30;
+    --erp-z-sidebar: 40;
+    --erp-z-dropdown: 50;
+    --erp-z-overlay: 60;
+    --erp-z-modal: 70;
+    --erp-z-toast: 80;
+
+
+    /* ==========================================
+       Overlay
+    ========================================== */
+
+    --erp-overlay: rgba(15, 23, 42, 0.48);
+}
+
+
+/* ==============================================
+   Tablet
+============================================== */
+
+@media (max-width: 1024px) {
+    .erp-root {
+        --erp-page-padding: 20px;
+        --erp-content-gap: 20px;
+    }
+}
+
+
+/* ==============================================
+   Mobile
+============================================== */
+
+@media (max-width: 768px) {
+    .erp-root {
+        --erp-page-padding: 16px;
+        --erp-content-gap: 16px;
+        --erp-header-height: 60px;
+
+        --erp-text-3xl: 1.625rem;
+        --erp-text-4xl: 1.875rem;
+    }
+}
+
+
+/* ==============================================
+   Reduced Motion
+============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .erp-root {
+        --erp-duration-fast: 0ms;
+        --erp-duration-normal: 0ms;
+        --erp-duration-slow: 0ms;
+    }
+}

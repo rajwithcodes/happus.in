@@ -135,6 +135,7 @@ const revokeSession = async ({
 const revokeAllUserSessions = async ({
     userId,
     reason = "LOGOUT_ALL",
+    dbSession = null,
 }) => {
     if (!mongoose.isObjectIdOrHexString(userId)) {
         throw new Error("Valid user ID is required");
@@ -153,6 +154,7 @@ const revokeAllUserSessions = async ({
         },
         {
             runValidators: true,
+            session: dbSession,
         }
     );
 

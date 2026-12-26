@@ -1,0 +1,229 @@
+/* ==============================================
+   Base Avatar
+============================================== */
+
+.erp-root .erp-avatar {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--erp-avatar-size);
+    height: var(--erp-avatar-size);
+
+    flex-shrink: 0;
+
+    vertical-align: middle;
+
+    font-family: var(--erp-font-family);
+    font-weight: var(--erp-weight-semibold);
+
+    user-select: none;
+}
+
+
+/* ==============================================
+   Avatar Sizes
+============================================== */
+
+.erp-root .erp-avatar--xs {
+    --erp-avatar-size: 24px;
+    --erp-avatar-font-size: 10px;
+    --erp-avatar-status-size: 8px;
+}
+
+.erp-root .erp-avatar--sm {
+    --erp-avatar-size: 32px;
+    --erp-avatar-font-size: 12px;
+    --erp-avatar-status-size: 10px;
+}
+
+.erp-root .erp-avatar--md {
+    --erp-avatar-size: 40px;
+    --erp-avatar-font-size: 14px;
+    --erp-avatar-status-size: 12px;
+}
+
+.erp-root .erp-avatar--lg {
+    --erp-avatar-size: 48px;
+    --erp-avatar-font-size: 16px;
+    --erp-avatar-status-size: 14px;
+}
+
+.erp-root .erp-avatar--xl {
+    --erp-avatar-size: 64px;
+    --erp-avatar-font-size: 22px;
+    --erp-avatar-status-size: 16px;
+}
+
+.erp-root .erp-avatar--2xl {
+    --erp-avatar-size: 80px;
+    --erp-avatar-font-size: 28px;
+    --erp-avatar-status-size: 18px;
+}
+
+
+/* ==============================================
+   Avatar Content
+============================================== */
+
+.erp-root .erp-avatar__content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    background-color: var(--erp-avatar-bg);
+    color: var(--erp-avatar-color);
+
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+
+/* ==============================================
+   Avatar Shapes
+============================================== */
+
+.erp-root .erp-avatar--circle .erp-avatar__content {
+    border-radius: var(--erp-radius-full);
+}
+
+.erp-root .erp-avatar--rounded .erp-avatar__content {
+    border-radius: var(--erp-radius-md);
+}
+
+
+/* ==============================================
+   Avatar Color Palette
+============================================== */
+
+.erp-root .erp-avatar--color-0 {
+    --erp-avatar-bg: #f4ead0;
+    --erp-avatar-color: #765a19;
+}
+
+.erp-root .erp-avatar--color-1 {
+    --erp-avatar-bg: #dbeafe;
+    --erp-avatar-color: #1d4ed8;
+}
+
+.erp-root .erp-avatar--color-2 {
+    --erp-avatar-bg: #dcfce7;
+    --erp-avatar-color: #166534;
+}
+
+.erp-root .erp-avatar--color-3 {
+    --erp-avatar-bg: #ede9fe;
+    --erp-avatar-color: #6d28d9;
+}
+
+.erp-root .erp-avatar--color-4 {
+    --erp-avatar-bg: #fce7f3;
+    --erp-avatar-color: #9d174d;
+}
+
+.erp-root .erp-avatar--color-5 {
+    --erp-avatar-bg: #e2e8f0;
+    --erp-avatar-color: #334155;
+}
+
+
+/* ==============================================
+   Profile Image
+============================================== */
+
+.erp-root .erp-avatar__image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* ==============================================
+   Name Initials
+============================================== */
+
+.erp-root .erp-avatar__initials {
+    max-width: 100%;
+
+    font-size: var(--erp-avatar-font-size);
+    line-height: 1;
+
+    letter-spacing: -0.02em;
+
+    white-space: nowrap;
+}
+
+
+/* ==============================================
+   Fallback Icon
+============================================== */
+
+.erp-root .erp-avatar__fallback-icon {
+    width: 52%;
+    height: 52%;
+
+    flex-shrink: 0;
+}
+
+
+/* ==============================================
+   Presence Indicator
+============================================== */
+
+.erp-root .erp-avatar__status {
+    position: absolute;
+
+    right: 0;
+    bottom: 0;
+
+    width: var(--erp-avatar-status-size);
+    height: var(--erp-avatar-status-size);
+
+    border: 2px solid var(--erp-surface);
+    border-radius: var(--erp-radius-full);
+
+    pointer-events: none;
+}
+
+.erp-root .erp-avatar__status--online {
+    background-color: var(--erp-success);
+}
+
+.erp-root .erp-avatar__status--offline {
+    background-color: var(--erp-text-muted);
+}
+
+.erp-root .erp-avatar__status--busy {
+    background-color: var(--erp-danger);
+}
+
+.erp-root .erp-avatar__status--away {
+    background-color: var(--erp-warning);
+}
+
+
+/* ==============================================
+   High Contrast Mode
+============================================== */
+
+@media (forced-colors: active) {
+
+    .erp-root .erp-avatar__content {
+        border: 1px solid CanvasText;
+    }
+
+    .erp-root .erp-avatar__status {
+        border-color: CanvasText;
+    }
+
+}

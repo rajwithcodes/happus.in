@@ -1,0 +1,416 @@
+/* ==============================================
+   Pagination Container
+============================================== */
+
+.erp-root .erp-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: var(--erp-space-4);
+
+    width: 100%;
+    min-width: 0;
+
+    padding: var(--erp-space-4);
+
+    background-color: var(--erp-surface);
+
+    border: 1px solid var(--erp-border);
+    border-radius: var(--erp-radius-lg);
+
+    font-family: var(--erp-font-family);
+    font-size: var(--erp-text-sm);
+}
+
+
+/* ==============================================
+   Information Section
+============================================== */
+
+.erp-root .erp-pagination__information {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: var(--erp-space-4);
+
+    min-width: 0;
+}
+
+.erp-root .erp-pagination__record-count {
+    color: var(--erp-text-secondary);
+
+    line-height: var(--erp-leading-normal);
+
+    font-variant-numeric: tabular-nums;
+}
+
+.erp-root .erp-pagination__record-count strong {
+    color: var(--erp-text-primary);
+
+    font-weight: var(--erp-weight-semibold);
+}
+
+
+/* ==============================================
+   Page Size Selector
+============================================== */
+
+.erp-root .erp-pagination__page-size {
+    display: flex;
+    align-items: center;
+
+    gap: var(--erp-space-2);
+}
+
+.erp-root .erp-pagination__page-size label {
+    color: var(--erp-text-secondary);
+
+    font-size: var(--erp-text-sm);
+
+    white-space: nowrap;
+}
+
+.erp-root .erp-pagination__page-size select {
+    min-width: 70px;
+    min-height: 36px;
+
+    padding:
+        var(--erp-space-1) var(--erp-space-2);
+
+    background-color: var(--erp-surface);
+    color: var(--erp-text-primary);
+
+    border: 1px solid var(--erp-border);
+    border-radius: var(--erp-radius-md);
+
+    font: inherit;
+
+    cursor: pointer;
+}
+
+.erp-root .erp-pagination__page-size select:focus-visible {
+    outline: 2px solid var(--erp-brand-text);
+    outline-offset: 2px;
+}
+
+.erp-root .erp-pagination__page-size select:disabled {
+    background-color: var(--erp-surface-disabled);
+
+    color: var(--erp-text-disabled);
+
+    cursor: not-allowed;
+}
+
+
+/* ==============================================
+   Navigation
+============================================== */
+
+.erp-root .erp-pagination__navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: var(--erp-space-1);
+
+    min-width: 0;
+}
+
+.erp-root .erp-pagination__pages {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: var(--erp-space-1);
+}
+
+
+/* ==============================================
+   Pagination Buttons
+============================================== */
+
+.erp-root .erp-pagination__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 36px;
+    min-height: 36px;
+
+    flex-shrink: 0;
+
+    padding:
+        var(--erp-space-1) var(--erp-space-2);
+
+    background-color: var(--erp-surface);
+    color: var(--erp-text-secondary);
+
+    border: 1px solid var(--erp-border);
+    border-radius: var(--erp-radius-md);
+
+    font-family: inherit;
+    font-size: var(--erp-text-sm);
+    font-weight: var(--erp-weight-medium);
+
+    font-variant-numeric: tabular-nums;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+
+    transition:
+        background-color var(--erp-duration-fast),
+        border-color var(--erp-duration-fast),
+        color var(--erp-duration-fast),
+        transform var(--erp-duration-fast);
+}
+
+.erp-root .erp-pagination__button svg {
+    width: 17px;
+    height: 17px;
+
+    flex-shrink: 0;
+}
+
+
+/* ==============================================
+   Hover State
+============================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .erp-root .erp-pagination__button:not(:disabled):hover {
+        background-color: var(--erp-surface-hover);
+
+        border-color: var(--erp-border-strong);
+
+        color: var(--erp-text-primary);
+    }
+
+}
+
+
+/* ==============================================
+   Active Page
+============================================== */
+
+.erp-root .erp-pagination__button--active {
+    background-color: var(--erp-brand-light);
+
+    color: var(--erp-brand-text);
+
+    border-color: var(--erp-brand);
+
+    font-weight: var(--erp-weight-semibold);
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .erp-root .erp-pagination__button--active:not(:disabled):hover {
+        background-color: var(--erp-brand-light);
+
+        color: var(--erp-brand-text);
+
+        border-color: var(--erp-brand-hover);
+    }
+
+}
+
+
+/* ==============================================
+   Focus and Press States
+============================================== */
+
+.erp-root .erp-pagination__button:focus-visible {
+    outline: 2px solid var(--erp-brand-text);
+    outline-offset: 2px;
+}
+
+.erp-root .erp-pagination__button:not(:disabled):active {
+    transform: scale(0.96);
+}
+
+
+/* ==============================================
+   Disabled State
+============================================== */
+
+.erp-root .erp-pagination__button:disabled {
+    opacity: 0.45;
+
+    cursor: not-allowed;
+}
+
+.erp-root .erp-pagination__button--active:disabled {
+    opacity: 1;
+}
+
+
+/* ==============================================
+   Ellipsis
+============================================== */
+
+.erp-root .erp-pagination__ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 24px;
+    min-height: 36px;
+
+    color: var(--erp-text-muted);
+
+    user-select: none;
+}
+
+
+/* ==============================================
+   Mobile Page Summary
+============================================== */
+
+.erp-root .erp-pagination__mobile-summary {
+    display: none;
+
+    color: var(--erp-text-secondary);
+
+    font-size: var(--erp-text-sm);
+
+    font-variant-numeric: tabular-nums;
+}
+
+.erp-root .erp-pagination__mobile-summary strong {
+    color: var(--erp-text-primary);
+
+    font-weight: var(--erp-weight-semibold);
+}
+
+
+/* ==============================================
+   Tablet Layout
+============================================== */
+
+@media (max-width: 1023px) {
+
+    .erp-root .erp-pagination {
+        justify-content: center;
+    }
+
+    .erp-root .erp-pagination__information {
+        width: 100%;
+
+        justify-content: space-between;
+    }
+
+}
+
+
+/* ==============================================
+   Mobile Layout
+============================================== */
+
+@media (max-width: 767px) {
+
+    .erp-root .erp-pagination {
+        gap: var(--erp-space-3);
+
+        padding: var(--erp-space-3);
+    }
+
+    .erp-root .erp-pagination__navigation {
+        width: 100%;
+    }
+
+    .erp-root .erp-pagination__pages {
+        display: none;
+    }
+
+    .erp-root .erp-pagination__mobile-summary {
+        display: inline-block;
+
+        margin-inline: var(--erp-space-2);
+
+        text-align: center;
+    }
+
+}
+
+
+/* ==============================================
+   Small Mobile Screens
+============================================== */
+
+@media (max-width: 479px) {
+
+    .erp-root .erp-pagination__information {
+        flex-direction: column;
+        align-items: center;
+
+        gap: var(--erp-space-3);
+    }
+
+    .erp-root .erp-pagination__boundary {
+        display: none;
+    }
+
+    .erp-root .erp-pagination__navigation {
+        justify-content: space-between;
+    }
+
+}
+
+
+/* ==============================================
+   Touchscreen Support
+============================================== */
+
+@media (pointer: coarse),
+(max-width: 767px) {
+
+    .erp-root .erp-pagination__button {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .erp-root .erp-pagination__page-size select {
+        min-height: 44px;
+
+        font-size: 16px;
+    }
+
+}
+
+
+/* ==============================================
+   Reduced Motion
+============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .erp-root .erp-pagination__button {
+        transition: none;
+    }
+
+    .erp-root .erp-pagination__button:not(:disabled):active {
+        transform: none;
+    }
+
+}
+
+
+/* ==============================================
+   High Contrast Mode
+============================================== */
+
+@media (forced-colors: active) {
+
+    .erp-root .erp-pagination__button--active {
+        border: 2px solid Highlight;
+
+        color: Highlight;
+    }
+
+}

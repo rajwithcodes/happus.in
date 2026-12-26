@@ -1,0 +1,224 @@
+@import "./tokens.css";
+
+
+/* ==============================================
+   ERP Root
+============================================== */
+
+.erp-root {
+    width: 100%;
+    min-width: 0;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    background-color: var(--erp-bg);
+    color: var(--erp-text-primary);
+
+    font-family: var(--erp-font-family);
+    font-size: var(--erp-text-base);
+    font-weight: var(--erp-weight-regular);
+    line-height: var(--erp-leading-normal);
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    isolation: isolate;
+}
+
+
+/* ==============================================
+   Typography
+============================================== */
+
+.erp-root :is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--erp-font-family);
+    font-weight: var(--erp-weight-semibold);
+    line-height: var(--erp-leading-tight);
+    color: var(--erp-text-primary);
+
+    overflow-wrap: anywhere;
+}
+
+.erp-root h1 {
+    font-size: var(--erp-text-3xl);
+    letter-spacing: -0.025em;
+}
+
+.erp-root h2 {
+    font-size: var(--erp-text-2xl);
+    letter-spacing: -0.02em;
+}
+
+.erp-root h3 {
+    font-size: var(--erp-text-xl);
+}
+
+.erp-root h4 {
+    font-size: var(--erp-text-lg);
+}
+
+.erp-root h5 {
+    font-size: var(--erp-text-md);
+}
+
+.erp-root h6 {
+    font-size: var(--erp-text-sm);
+}
+
+.erp-root p {
+    line-height: var(--erp-leading-normal);
+    overflow-wrap: anywhere;
+}
+
+.erp-root small {
+    font-size: var(--erp-text-xs);
+}
+
+.erp-root :is(code, pre, kbd, samp) {
+    font-family: var(--erp-font-mono);
+}
+
+.erp-root pre {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+
+/* ==============================================
+   Interactive Elements
+============================================== */
+
+.erp-root :is(button, input, textarea, select) {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.erp-root button {
+    touch-action: manipulation;
+}
+
+.erp-root button:disabled {
+    cursor: not-allowed;
+}
+
+.erp-root :is(input, textarea, select) {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.erp-root a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* ==============================================
+   Keyboard Accessibility
+============================================== */
+
+.erp-root :focus-visible {
+    outline: 2px solid var(--erp-border-focus);
+    outline-offset: 3px;
+}
+
+
+/* ==============================================
+   Text Selection
+============================================== */
+
+.erp-root ::selection {
+    background-color: var(--erp-brand-light);
+    color: var(--erp-brand-text);
+}
+
+
+/* ==============================================
+   Media
+============================================== */
+
+.erp-root :is(img, picture, video, canvas) {
+    display: block;
+    max-width: 100%;
+}
+
+.erp-root :is(img, video) {
+    height: auto;
+}
+
+.erp-root svg {
+    flex-shrink: 0;
+}
+
+
+/* ==============================================
+   Tables
+============================================== */
+
+.erp-root table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+.erp-root :is(th, td) {
+    text-align: start;
+    vertical-align: middle;
+}
+
+
+/* ==============================================
+   Scrollbars
+============================================== */
+
+.erp-root {
+    scrollbar-width: thin;
+    scrollbar-color:
+        var(--erp-border-strong) transparent;
+}
+
+.erp-root *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.erp-root *::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.erp-root *::-webkit-scrollbar-thumb {
+    background-color: var(--erp-border-strong);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    border-radius: var(--erp-radius-full);
+}
+
+
+/* ==============================================
+   Mobile Input Accessibility
+============================================== */
+
+@media (max-width: 767px) {
+    .erp-root :is(input, textarea, select) {
+        font-size: 1rem;
+    }
+}
+
+
+/* ==============================================
+   Reduced Motion
+============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .erp-root,
+    .erp-root *,
+    .erp-root *::before,
+    .erp-root *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

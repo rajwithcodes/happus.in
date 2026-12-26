@@ -1,0 +1,283 @@
+/* ==============================================
+   Base Alert
+============================================== */
+
+.erp-root .erp-alert {
+    display: flex;
+    align-items: flex-start;
+
+    gap: var(--erp-space-3);
+
+    width: 100%;
+    min-width: 0;
+
+    padding: var(--erp-space-4);
+
+    background-color: var(--erp-alert-bg);
+    color: var(--erp-alert-color);
+
+    border: 1px solid var(--erp-alert-border);
+    border-radius: var(--erp-radius-md);
+
+    font-family: var(--erp-font-family);
+}
+
+
+/* ==============================================
+   Success Variant
+============================================== */
+
+.erp-root .erp-alert--success {
+    --erp-alert-bg: var(--erp-success-bg);
+    --erp-alert-color: var(--erp-success);
+    --erp-alert-border: var(--erp-success-border);
+}
+
+
+/* ==============================================
+   Warning Variant
+============================================== */
+
+.erp-root .erp-alert--warning {
+    --erp-alert-bg: var(--erp-warning-bg);
+    --erp-alert-color: var(--erp-warning);
+    --erp-alert-border: var(--erp-warning-border);
+}
+
+
+/* ==============================================
+   Danger Variant
+============================================== */
+
+.erp-root .erp-alert--danger {
+    --erp-alert-bg: var(--erp-danger-bg);
+    --erp-alert-color: var(--erp-danger);
+    --erp-alert-border: var(--erp-danger-border);
+}
+
+
+/* ==============================================
+   Information Variant
+============================================== */
+
+.erp-root .erp-alert--info {
+    --erp-alert-bg: var(--erp-info-bg);
+    --erp-alert-color: var(--erp-info);
+    --erp-alert-border: var(--erp-info-border);
+}
+
+
+/* ==============================================
+   Leading Icon
+============================================== */
+
+.erp-root .erp-alert__icon {
+    width: 20px;
+    height: 20px;
+
+    margin-top: 2px;
+
+    flex-shrink: 0;
+
+    color: currentColor;
+}
+
+
+/* ==============================================
+   Alert Body
+============================================== */
+
+.erp-root .erp-alert__body {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1 1 0;
+
+    gap: var(--erp-space-3);
+
+    min-width: 0;
+}
+
+.erp-root .erp-alert__message {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--erp-space-1);
+
+    min-width: 0;
+}
+
+
+/* ==============================================
+   Alert Typography
+============================================== */
+
+.erp-root .erp-alert__title {
+    font-size: var(--erp-text-sm);
+    font-weight: var(--erp-weight-semibold);
+    line-height: var(--erp-leading-normal);
+
+    overflow-wrap: anywhere;
+}
+
+.erp-root .erp-alert__description {
+    font-size: var(--erp-text-sm);
+    font-weight: var(--erp-weight-regular);
+    line-height: var(--erp-leading-normal);
+
+    overflow-wrap: anywhere;
+}
+
+.erp-root .erp-alert__description a {
+    color: inherit;
+
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+
+/* ==============================================
+   Alert Actions
+============================================== */
+
+.erp-root .erp-alert__action {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: var(--erp-space-2);
+
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* ==============================================
+   Dismiss Button
+============================================== */
+
+.erp-root .erp-alert__dismiss {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    flex-shrink: 0;
+
+    padding: 0;
+
+    background-color: transparent;
+    color: currentColor;
+
+    border: none;
+    border-radius: var(--erp-radius-sm);
+
+    cursor: pointer;
+    touch-action: manipulation;
+
+    transition:
+        background-color
+            var(--erp-duration-fast)
+            var(--erp-ease-standard),
+
+        transform
+            var(--erp-duration-fast)
+            var(--erp-ease-standard);
+}
+
+.erp-root .erp-alert__dismiss-icon {
+    width: 16px;
+    height: 16px;
+
+    flex-shrink: 0;
+}
+
+
+/* ==============================================
+   Hover State
+============================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .erp-root .erp-alert__dismiss:hover {
+        background-color: rgba(0, 0, 0, 0.06);
+    }
+
+}
+
+
+/* ==============================================
+   Active and Focus States
+============================================== */
+
+.erp-root .erp-alert__dismiss:active {
+    transform: scale(0.94);
+}
+
+.erp-root .erp-alert__dismiss:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+
+/* ==============================================
+   Mobile and Touchscreen
+============================================== */
+
+@media (pointer: coarse), (max-width: 767px) {
+
+    .erp-root .erp-alert__dismiss {
+        width: 44px;
+        height: 44px;
+    }
+
+}
+
+@media (max-width: 479px) {
+
+    .erp-root .erp-alert {
+        padding: var(--erp-space-3);
+        gap: var(--erp-space-2);
+    }
+
+    .erp-root .erp-alert__action > .erp-button {
+        width: 100%;
+    }
+
+}
+
+
+/* ==============================================
+   Reduced Motion
+============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .erp-root .erp-alert__dismiss {
+        transition: none;
+    }
+
+    .erp-root .erp-alert__dismiss:active {
+        transform: none;
+    }
+
+}
+
+
+/* ==============================================
+   High Contrast Mode
+============================================== */
+
+@media (forced-colors: active) {
+
+    .erp-root .erp-alert {
+        border: 1px solid CanvasText;
+    }
+
+    .erp-root .erp-alert__dismiss:focus-visible {
+        outline-color: Highlight;
+    }
+
+}

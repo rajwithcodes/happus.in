@@ -1,0 +1,196 @@
+/* ==============================================
+   Base Badge
+============================================== */
+
+.erp-root .erp-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--erp-space-1);
+
+    width: fit-content;
+    min-width: 0;
+    max-width: 100%;
+
+    vertical-align: middle;
+
+    border: 1px solid transparent;
+    border-radius: var(--erp-radius-full);
+
+    font-family: var(--erp-font-family);
+    font-weight: var(--erp-weight-medium);
+    line-height: var(--erp-leading-normal);
+
+    text-align: center;
+}
+
+
+/* ==============================================
+   Sizes
+============================================== */
+
+.erp-root .erp-badge--sm {
+    min-height: 20px;
+    padding: 2px 8px;
+
+    font-size: var(--erp-text-xs);
+}
+
+.erp-root .erp-badge--md {
+    min-height: 26px;
+    padding: 3px 10px;
+
+    font-size: var(--erp-text-xs);
+}
+
+.erp-root .erp-badge--lg {
+    min-height: 32px;
+    padding: 5px 12px;
+
+    font-size: var(--erp-text-sm);
+}
+
+
+/* ==============================================
+   Neutral Variant
+============================================== */
+
+.erp-root .erp-badge--neutral {
+    background-color: var(--erp-neutral-bg);
+    color: var(--erp-neutral);
+
+    border-color: var(--erp-border);
+}
+
+
+/* ==============================================
+   Brand Variant
+============================================== */
+
+.erp-root .erp-badge--brand {
+    background-color: var(--erp-brand-light);
+    color: var(--erp-brand-text);
+}
+
+
+/* ==============================================
+   Success Variant
+============================================== */
+
+.erp-root .erp-badge--success {
+    background-color: var(--erp-success-bg);
+    color: var(--erp-success);
+
+    border-color: var(--erp-success-border);
+}
+
+
+/* ==============================================
+   Warning Variant
+============================================== */
+
+.erp-root .erp-badge--warning {
+    background-color: var(--erp-warning-bg);
+    color: var(--erp-warning);
+
+    border-color: var(--erp-warning-border);
+}
+
+
+/* ==============================================
+   Danger Variant
+============================================== */
+
+.erp-root .erp-badge--danger {
+    background-color: var(--erp-danger-bg);
+    color: var(--erp-danger);
+
+    border-color: var(--erp-danger-border);
+}
+
+
+/* ==============================================
+   Information Variant
+============================================== */
+
+.erp-root .erp-badge--info {
+    background-color: var(--erp-info-bg);
+    color: var(--erp-info);
+
+    border-color: var(--erp-info-border);
+}
+
+
+/* ==============================================
+   Status Dot
+============================================== */
+
+.erp-root .erp-badge__dot {
+    display: inline-block;
+
+    width: 6px;
+    height: 6px;
+
+    flex-shrink: 0;
+
+    background-color: currentColor;
+
+    border-radius: var(--erp-radius-full);
+}
+
+.erp-root .erp-badge--lg .erp-badge__dot {
+    width: 8px;
+    height: 8px;
+}
+
+
+/* ==============================================
+   Badge Icon
+============================================== */
+
+.erp-root .erp-badge__icon {
+    width: 14px;
+    height: 14px;
+
+    flex-shrink: 0;
+}
+
+.erp-root .erp-badge--sm .erp-badge__icon {
+    width: 12px;
+    height: 12px;
+}
+
+.erp-root .erp-badge--lg .erp-badge__icon {
+    width: var(--erp-icon-sm);
+    height: var(--erp-icon-sm);
+}
+
+
+/* ==============================================
+   Badge Label
+============================================== */
+
+.erp-root .erp-badge__label {
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================================
+   High Contrast Mode
+============================================== */
+
+@media (forced-colors: active) {
+
+    .erp-root .erp-badge {
+        border: 1px solid CanvasText;
+    }
+
+    .erp-root .erp-badge__dot {
+        background-color: CanvasText;
+        forced-color-adjust: none;
+    }
+
+}

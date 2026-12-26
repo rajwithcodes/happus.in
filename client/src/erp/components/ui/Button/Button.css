@@ -1,0 +1,271 @@
+/* ==============================================
+   Base Button
+============================================== */
+
+.erp-root .erp-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--erp-space-2);
+
+    min-width: 0;
+    max-width: 100%;
+
+    border: 1px solid transparent;
+    border-radius: var(--erp-radius-md);
+
+    font-family: var(--erp-font-family);
+    font-weight: var(--erp-weight-semibold);
+    line-height: var(--erp-leading-tight);
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+
+    transition:
+        background-color var(--erp-duration-fast) var(--erp-ease-standard),
+
+        color var(--erp-duration-fast) var(--erp-ease-standard),
+
+        border-color var(--erp-duration-fast) var(--erp-ease-standard),
+
+        box-shadow var(--erp-duration-normal) var(--erp-ease-standard),
+
+        transform var(--erp-duration-fast) var(--erp-ease-standard);
+}
+
+
+/* ==============================================
+   Sizes
+============================================== */
+
+.erp-root .erp-button--sm {
+    min-height: var(--erp-control-sm);
+    padding: 8px 12px;
+
+    font-size: var(--erp-text-xs);
+}
+
+.erp-root .erp-button--md {
+    min-height: var(--erp-control-md);
+    padding: 10px 16px;
+
+    font-size: var(--erp-text-sm);
+}
+
+.erp-root .erp-button--lg {
+    min-height: var(--erp-control-lg);
+    padding: 12px 20px;
+
+    font-size: var(--erp-text-md);
+}
+
+
+/* ==============================================
+   Primary
+============================================== */
+
+.erp-root .erp-button--primary {
+    background-color: var(--erp-brand);
+    border-color: var(--erp-brand);
+    color: var(--erp-sidebar-bg);
+}
+
+
+/* ==============================================
+   Secondary
+============================================== */
+
+.erp-root .erp-button--secondary {
+    background-color: var(--erp-sidebar-bg);
+    border-color: var(--erp-sidebar-bg);
+    color: var(--erp-text-inverse);
+}
+
+
+/* ==============================================
+   Outline
+============================================== */
+
+.erp-root .erp-button--outline {
+    background-color: var(--erp-surface);
+    border-color: var(--erp-border-strong);
+    color: var(--erp-text-primary);
+}
+
+
+/* ==============================================
+   Ghost
+============================================== */
+
+.erp-root .erp-button--ghost {
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--erp-text-secondary);
+}
+
+
+/* ==============================================
+   Danger
+============================================== */
+
+.erp-root .erp-button--danger {
+    background-color: var(--erp-danger);
+    border-color: var(--erp-danger);
+    color: var(--erp-text-inverse);
+}
+
+
+/* ==============================================
+   Success
+============================================== */
+
+.erp-root .erp-button--success {
+    background-color: var(--erp-success);
+    border-color: var(--erp-success);
+    color: var(--erp-text-inverse);
+}
+
+
+/* ==============================================
+   Hover States
+============================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .erp-root .erp-button--primary:hover:not(:disabled) {
+        background-color: var(--erp-brand-light);
+        border-color: var(--erp-brand);
+    }
+
+    .erp-root .erp-button--secondary:hover:not(:disabled) {
+        background-color: var(--erp-sidebar-hover);
+    }
+
+    .erp-root .erp-button--outline:hover:not(:disabled) {
+        background-color: var(--erp-surface-hover);
+        border-color: var(--erp-text-muted);
+    }
+
+    .erp-root .erp-button--ghost:hover:not(:disabled) {
+        background-color: var(--erp-surface-active);
+        color: var(--erp-text-primary);
+    }
+
+    .erp-root .erp-button--danger:hover:not(:disabled) {
+        box-shadow: inset 0 0 0 100px rgba(0, 0, 0, 0.1);
+    }
+
+    .erp-root .erp-button--success:hover:not(:disabled) {
+        box-shadow: inset 0 0 0 100px rgba(0, 0, 0, 0.1);
+    }
+
+}
+
+
+/* ==============================================
+   Active and Focus States
+============================================== */
+
+.erp-root .erp-button:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.erp-root .erp-button:focus-visible {
+    outline: 2px solid var(--erp-border-focus);
+    outline-offset: 3px;
+}
+
+
+/* ==============================================
+   Disabled State
+============================================== */
+
+.erp-root .erp-button:disabled:not(.erp-button--loading) {
+    background-color: var(--erp-surface-disabled);
+    border-color: var(--erp-border);
+    color: var(--erp-text-disabled);
+
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+
+/* ==============================================
+   Loading State
+============================================== */
+
+.erp-root .erp-button--loading {
+    cursor: wait;
+}
+
+
+/* ==============================================
+   Button Icons
+============================================== */
+
+.erp-root .erp-button__icon {
+    width: var(--erp-icon-sm);
+    height: var(--erp-icon-sm);
+
+    flex-shrink: 0;
+}
+
+.erp-root .erp-button--lg .erp-button__icon {
+    width: var(--erp-icon-md);
+    height: var(--erp-icon-md);
+}
+
+
+/* ==============================================
+   Button Label
+============================================== */
+
+.erp-root .erp-button__label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================================
+   Full Width
+============================================== */
+
+.erp-root .erp-button--full {
+    width: 100%;
+}
+
+
+/* ==============================================
+   Touch Device Accessibility
+============================================== */
+
+@media (pointer: coarse),
+(max-width: 767px) {
+
+    .erp-root .erp-button--sm {
+        min-height: var(--erp-control-md);
+    }
+
+}
+
+
+/* ==============================================
+   Reduced Motion
+============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .erp-root .erp-button {
+        transition: none;
+    }
+
+    .erp-root .erp-button:active:not(:disabled) {
+        transform: none;
+    }
+
+}

@@ -1,0 +1,236 @@
+/* ==============================================
+   Base Card
+============================================== */
+
+.erp-root .erp-card {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    background-color: var(--erp-surface);
+    color: var(--erp-text-primary);
+
+    border: 1px solid transparent;
+    border-radius: var(--erp-radius-lg);
+}
+
+
+/* ==============================================
+   Card Variants
+============================================== */
+
+.erp-root .erp-card--default {
+    border-color: var(--erp-border);
+    box-shadow: var(--erp-shadow-sm);
+}
+
+.erp-root .erp-card--outlined {
+    border-color: var(--erp-border-strong);
+    box-shadow: none;
+}
+
+.erp-root .erp-card--elevated {
+    border-color: var(--erp-border);
+    box-shadow: var(--erp-shadow-md);
+}
+
+.erp-root .erp-card--flat {
+    background-color: var(--erp-surface-hover);
+    box-shadow: none;
+}
+
+
+/* ==============================================
+   Padding Variants
+============================================== */
+
+.erp-root .erp-card--padding-none {
+    --erp-card-padding: 0px;
+}
+
+.erp-root .erp-card--padding-sm {
+    --erp-card-padding: var(--erp-space-3);
+}
+
+.erp-root .erp-card--padding-md {
+    --erp-card-padding: var(--erp-space-4);
+}
+
+.erp-root .erp-card--padding-lg {
+    --erp-card-padding: var(--erp-space-6);
+}
+
+.erp-root .erp-card {
+    padding: var(--erp-card-padding);
+    gap: var(--erp-space-4);
+}
+
+
+/* ==============================================
+   Card Header
+============================================== */
+
+.erp-root .erp-card__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: var(--erp-space-3);
+
+    width: 100%;
+    min-width: 0;
+}
+
+.erp-root .erp-card__heading {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1 1 180px;
+
+    gap: var(--erp-space-1);
+
+    min-width: 0;
+}
+
+
+/* ==============================================
+   Card Typography
+============================================== */
+
+.erp-root .erp-card__title {
+    color: var(--erp-text-primary);
+
+    font-family: var(--erp-font-family);
+    font-size: var(--erp-text-lg);
+    font-weight: var(--erp-weight-semibold);
+    line-height: var(--erp-leading-tight);
+
+    overflow-wrap: anywhere;
+}
+
+.erp-root .erp-card__description {
+    color: var(--erp-text-secondary);
+
+    font-size: var(--erp-text-sm);
+    line-height: var(--erp-leading-normal);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================================
+   Header Actions
+============================================== */
+
+.erp-root .erp-card__action {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: var(--erp-space-2);
+
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+/* ==============================================
+   Card Content
+============================================== */
+
+.erp-root .erp-card__content {
+    flex: 1 1 auto;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+
+
+/* ==============================================
+   Card Footer
+============================================== */
+
+.erp-root .erp-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: var(--erp-space-3);
+
+    width: 100%;
+    min-width: 0;
+
+    margin-top: auto;
+    padding-top: var(--erp-space-4);
+
+    border-top: 1px solid var(--erp-border);
+}
+
+
+/* ==============================================
+   Tablet and Mobile
+============================================== */
+
+@media (max-width: 767px) {
+
+    .erp-root .erp-card--padding-lg {
+        --erp-card-padding: var(--erp-space-4);
+    }
+
+    .erp-root .erp-card {
+        gap: var(--erp-space-3);
+    }
+
+}
+
+
+/* ==============================================
+   Small Mobile
+============================================== */
+
+@media (max-width: 479px) {
+
+    .erp-root .erp-card__header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .erp-root .erp-card__heading {
+        flex: 1 1 auto;
+    }
+
+    .erp-root .erp-card__action {
+        justify-content: flex-start;
+    }
+
+    .erp-root .erp-card__footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .erp-root .erp-card__footer>.erp-button {
+        width: 100%;
+    }
+
+}
+
+
+/* ==============================================
+   High Contrast Mode
+============================================== */
+
+@media (forced-colors: active) {
+
+    .erp-root .erp-card {
+        border: 1px solid CanvasText;
+        box-shadow: none;
+    }
+
+}

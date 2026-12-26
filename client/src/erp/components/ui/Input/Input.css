@@ -1,0 +1,314 @@
+/* ==============================================
+   Field Container
+============================================== */
+
+.erp-root .erp-input {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--erp-space-2);
+
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* ==============================================
+   Label
+============================================== */
+
+.erp-root .erp-input__label {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+
+    gap: var(--erp-space-1);
+
+    color: var(--erp-text-primary);
+
+    font-size: var(--erp-text-sm);
+    font-weight: var(--erp-weight-medium);
+
+    line-height: var(--erp-leading-normal);
+
+    overflow-wrap: anywhere;
+}
+
+.erp-root .erp-input__required {
+    color: var(--erp-danger);
+}
+
+
+/* ==============================================
+   Input Control
+============================================== */
+
+.erp-root .erp-input__control {
+    display: flex;
+    align-items: center;
+
+    gap: var(--erp-space-2);
+
+    width: 100%;
+    min-width: 0;
+
+    padding-inline: var(--erp-space-3);
+
+    background-color: var(--erp-surface);
+
+    border: 1px solid var(--erp-border-strong);
+    border-radius: var(--erp-radius-md);
+
+    transition:
+        background-color var(--erp-duration-fast) var(--erp-ease-standard),
+
+        border-color var(--erp-duration-fast) var(--erp-ease-standard),
+
+        box-shadow var(--erp-duration-normal) var(--erp-ease-standard);
+}
+
+
+/* ==============================================
+   Native Input
+============================================== */
+
+.erp-root .erp-input__element {
+    flex: 1 1 0;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 10px 0;
+
+    background-color: transparent;
+    color: var(--erp-text-primary);
+
+    border: none;
+    outline: none;
+
+    font-family: var(--erp-font-family);
+    font-size: var(--erp-text-sm);
+    font-weight: var(--erp-weight-regular);
+
+    line-height: var(--erp-leading-normal);
+}
+
+.erp-root .erp-input__element:focus-visible {
+    outline: none;
+}
+
+.erp-root .erp-input__element::placeholder {
+    color: var(--erp-text-muted);
+    opacity: 1;
+}
+
+
+/* ==============================================
+   Sizes
+============================================== */
+
+.erp-root .erp-input--sm .erp-input__control {
+    min-height: var(--erp-control-sm);
+}
+
+.erp-root .erp-input--sm .erp-input__element {
+    padding-block: 6px;
+    font-size: var(--erp-text-xs);
+}
+
+.erp-root .erp-input--md .erp-input__control {
+    min-height: var(--erp-control-md);
+}
+
+.erp-root .erp-input--lg .erp-input__control {
+    min-height: var(--erp-control-lg);
+}
+
+.erp-root .erp-input--lg .erp-input__element {
+    font-size: var(--erp-text-md);
+}
+
+
+/* ==============================================
+   Icons
+============================================== */
+
+.erp-root .erp-input__icon {
+    width: var(--erp-icon-md);
+    height: var(--erp-icon-md);
+
+    color: var(--erp-text-muted);
+
+    flex-shrink: 0;
+}
+
+.erp-root .erp-input__error-icon {
+    color: var(--erp-danger);
+}
+
+
+/* ==============================================
+   Hover
+============================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .erp-root .erp-input:not(.erp-input--disabled) :not(.erp-input--readonly) {
+        /* Component-specific hover below */
+    }
+
+    .erp-root .erp-input:not(.erp-input--disabled):not(.erp-input--readonly):not(.erp-input--error) .erp-input__control:hover {
+        border-color: var(--erp-text-muted);
+    }
+
+}
+
+
+/* ==============================================
+   Focus State
+============================================== */
+
+.erp-root .erp-input__control:focus-within {
+    border-color: var(--erp-border-focus);
+    box-shadow: var(--erp-focus-ring);
+}
+
+
+/* ==============================================
+   Validation Error
+============================================== */
+
+.erp-root .erp-input--error .erp-input__control {
+    border-color: var(--erp-danger);
+}
+
+.erp-root .erp-input--error .erp-input__control:focus-within {
+    border-color: var(--erp-danger);
+
+    box-shadow:
+        0 0 0 3px rgba(185, 28, 28, 0.12);
+}
+
+
+/* ==============================================
+   Helper and Error Messages
+============================================== */
+
+.erp-root .erp-input__helper,
+.erp-root .erp-input__error {
+    font-size: var(--erp-text-xs);
+    line-height: var(--erp-leading-normal);
+
+    overflow-wrap: anywhere;
+}
+
+.erp-root .erp-input__helper {
+    color: var(--erp-text-muted);
+}
+
+.erp-root .erp-input__error {
+    color: var(--erp-danger);
+}
+
+
+/* ==============================================
+   Disabled State
+============================================== */
+
+.erp-root .erp-input--disabled .erp-input__control {
+    background-color: var(--erp-surface-disabled);
+    border-color: var(--erp-border);
+
+    cursor: not-allowed;
+}
+
+.erp-root .erp-input--disabled .erp-input__element {
+    color: var(--erp-text-disabled);
+    cursor: not-allowed;
+}
+
+.erp-root .erp-input--disabled .erp-input__label {
+    color: var(--erp-text-muted);
+}
+
+
+/* ==============================================
+   Read-only State
+============================================== */
+
+.erp-root .erp-input--readonly .erp-input__control {
+    background-color: var(--erp-surface-disabled);
+}
+
+.erp-root .erp-input--readonly .erp-input__element {
+    color: var(--erp-text-secondary);
+}
+
+
+/* ==============================================
+   Touch Device Support
+============================================== */
+
+@media (pointer: coarse),
+(max-width: 767px) {
+
+    .erp-root .erp-input--sm .erp-input__control {
+        min-height: var(--erp-control-md);
+    }
+
+}
+
+
+/* ==============================================
+   Mobile Input Zoom Prevention
+============================================== */
+
+@media (max-width: 767px),
+(pointer: coarse) {
+
+    .erp-root .erp-input .erp-input__element {
+        font-size: 1rem;
+    }
+
+}
+
+
+/* ==============================================
+   Reduced Motion
+============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .erp-root .erp-input__control {
+        transition: none;
+    }
+
+}
+
+
+/* ==============================================
+   High Contrast Mode
+============================================== */
+
+@media (forced-colors: active) {
+
+    .erp-root .erp-input__control:focus-within {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+    }
+
+}
+
+/* ==============================================
+   Interactive End Adornment
+============================================== */
+
+.erp-root .erp-input__adornment {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    min-width: 0;
+}

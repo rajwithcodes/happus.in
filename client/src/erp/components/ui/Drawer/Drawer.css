@@ -1,0 +1,197 @@
+/* ==============================================
+   Drawer Foundation
+============================================== */
+
+.erp-root .erp-modal.erp-drawer {
+    width: 100%;
+    max-width: var(--erp-drawer-width);
+
+    height: 100vh;
+    height: 100dvh;
+
+    max-height: 100vh;
+    max-height: 100dvh;
+
+    margin: 0;
+
+    border-radius: 0;
+}
+
+.erp-root .erp-drawer .erp-modal__panel {
+    height: 100%;
+}
+
+
+/* ==============================================
+   Drawer Sizes
+============================================== */
+
+.erp-root .erp-drawer--sm {
+    --erp-drawer-width: 360px;
+}
+
+.erp-root .erp-drawer--md {
+    --erp-drawer-width: 480px;
+}
+
+.erp-root .erp-drawer--lg {
+    --erp-drawer-width: 640px;
+}
+
+.erp-root .erp-drawer--xl {
+    --erp-drawer-width: 880px;
+}
+
+.erp-root .erp-drawer--full {
+    --erp-drawer-width: 100%;
+}
+
+
+/* ==============================================
+   Right Drawer
+============================================== */
+
+.erp-root .erp-modal.erp-drawer--right {
+    inset: 0 0 0 auto;
+
+    border-radius:
+        var(--erp-radius-xl) 0 0 var(--erp-radius-xl);
+}
+
+.erp-root .erp-drawer--right[open] {
+    animation: erp-drawer-enter-right 250ms var(--erp-ease-enter) both;
+}
+
+
+/* ==============================================
+   Left Drawer
+============================================== */
+
+.erp-root .erp-modal.erp-drawer--left {
+    inset: 0 auto 0 0;
+
+    border-radius:
+        0 var(--erp-radius-xl) var(--erp-radius-xl) 0;
+}
+
+.erp-root .erp-drawer--left[open] {
+    animation: erp-drawer-enter-left 250ms var(--erp-ease-enter) both;
+}
+
+
+/* ==============================================
+   Bottom Drawer
+============================================== */
+
+.erp-root .erp-modal.erp-drawer--bottom {
+    inset: auto 0 0 0;
+
+    width: 100%;
+    max-width: 100%;
+
+    height: auto;
+
+    max-height: 85vh;
+    max-height: 85dvh;
+
+    border-radius:
+        var(--erp-radius-xl) var(--erp-radius-xl) 0 0;
+}
+
+.erp-root .erp-drawer--bottom .erp-modal__panel {
+    height: auto;
+}
+
+.erp-root .erp-drawer--bottom[open] {
+    animation: erp-drawer-enter-bottom 250ms var(--erp-ease-enter) both;
+}
+
+
+/* ==============================================
+   Drawer Safe Areas
+============================================== */
+
+.erp-root .erp-drawer .erp-modal__header {
+    padding-top: max(var(--erp-space-5),
+            env(safe-area-inset-top));
+}
+
+.erp-root .erp-drawer .erp-modal__footer {
+    padding-bottom: max(var(--erp-space-4),
+            env(safe-area-inset-bottom));
+}
+
+.erp-root .erp-drawer .erp-modal__content:last-child {
+    padding-bottom: max(var(--erp-space-5),
+            env(safe-area-inset-bottom));
+}
+
+
+/* ==============================================
+   Drawer Animations
+============================================== */
+
+@keyframes erp-drawer-enter-right {
+
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+
+}
+
+@keyframes erp-drawer-enter-left {
+
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+
+}
+
+@keyframes erp-drawer-enter-bottom {
+
+    from {
+        transform: translateY(100%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ==============================================
+   Mobile Full-Screen Drawers
+============================================== */
+
+@media (max-width: 479px) {
+
+    .erp-root .erp-modal.erp-drawer--left,
+    .erp-root .erp-modal.erp-drawer--right {
+        max-width: 100%;
+
+        border-radius: 0;
+    }
+
+}
+
+
+/* ==============================================
+   Reduced Motion
+============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .erp-root .erp-drawer[open] {
+        animation: none;
+    }
+
+}

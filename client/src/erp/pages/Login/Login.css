@@ -1,0 +1,816 @@
+/* ==============================================
+   Login Page Layout
+============================================== */
+
+.erp-root .erp-login {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.95fr) minmax(0, 1.05fr);
+
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    background-color: var(--erp-surface);
+}
+
+
+/* ==============================================
+   Branding Panel
+============================================== */
+
+.erp-root .erp-login__branding {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    gap: var(--erp-space-12);
+
+    min-width: 0;
+
+    padding: clamp(32px, 5vw, 96px);
+
+    background-color: var(--erp-sidebar-bg);
+
+    color: var(--erp-text-inverse);
+
+    isolation: isolate;
+
+    overflow: hidden;
+}
+
+
+/* ==============================================
+   Decorative Background
+============================================== */
+
+.erp-root .erp-login__decoration {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -1;
+
+    background:
+        radial-gradient(ellipse at 90% 90%,
+            rgba(178, 139, 48, 0.14),
+            transparent 55%);
+
+    pointer-events: none;
+}
+
+.erp-root .erp-login__decoration::before,
+.erp-root .erp-login__decoration::after {
+    position: absolute;
+
+    right: -180px;
+    bottom: -240px;
+
+    width: 520px;
+    height: 520px;
+
+    border: 1px solid rgba(233, 206, 123, 0.12);
+    border-radius: 50%;
+
+    content: "";
+}
+
+.erp-root .erp-login__decoration::after {
+    right: -230px;
+    bottom: -290px;
+
+    width: 620px;
+    height: 620px;
+}
+
+
+/* ==============================================
+   Brand Header
+============================================== */
+
+.erp-root .erp-login__brand-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: var(--erp-space-3);
+}
+
+.erp-root .erp-login__logo {
+    display: block;
+
+    width: clamp(140px, 14vw, 190px);
+    height: auto;
+
+    object-fit: contain;
+}
+
+.erp-root .erp-login__brand-label {
+    color: var(--erp-sidebar-muted);
+
+    font-size: var(--erp-text-xs);
+    font-weight: var(--erp-weight-medium);
+
+    letter-spacing: 0.16em;
+}
+
+
+/* ==============================================
+   Branding Content
+============================================== */
+
+.erp-root .erp-login__brand-content {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 620px;
+
+    gap: var(--erp-space-5);
+}
+
+.erp-root .erp-login__brand-eyebrow {
+    display: flex;
+    align-items: center;
+
+    gap: var(--erp-space-2);
+
+    color: var(--erp-sidebar-active-text);
+
+    font-size: var(--erp-text-xs);
+    font-weight: var(--erp-weight-semibold);
+
+    letter-spacing: 0.1em;
+}
+
+.erp-root .erp-login__brand-eyebrow>span {
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    background-color: var(--erp-sidebar-active-text);
+
+    border-radius: var(--erp-radius-full);
+}
+
+
+/* ==============================================
+   Branding Typography
+============================================== */
+
+.erp-root .erp-login__brand-title {
+    color: var(--erp-text-inverse);
+
+    font-family: var(--erp-font-family);
+
+    font-size: clamp(2rem, 3.5vw, 4rem);
+    font-weight: var(--erp-weight-semibold);
+
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+}
+
+.erp-root .erp-login__brand-title>span {
+    display: block;
+
+    color: var(--erp-sidebar-active-text);
+}
+
+.erp-root .erp-login__brand-description {
+    max-width: 460px;
+
+    color: var(--erp-sidebar-muted);
+
+    font-size: var(--erp-text-base);
+
+    line-height: 1.8;
+}
+
+
+/* ==============================================
+   Workspace Features
+============================================== */
+
+.erp-root .erp-login__features {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--erp-space-5);
+
+    margin-top: var(--erp-space-4);
+
+    padding: 0;
+
+    list-style: none;
+}
+
+.erp-root .erp-login__feature {
+    display: flex;
+    align-items: center;
+
+    gap: var(--erp-space-4);
+
+    min-width: 0;
+}
+
+.erp-root .erp-login__feature-icon {
+    display: grid;
+    place-items: center;
+
+    width: 46px;
+    height: 46px;
+
+    flex-shrink: 0;
+
+    background-color: rgba(178, 139, 48, 0.1);
+
+    color: var(--erp-sidebar-active-text);
+
+    border: 1px solid rgba(233, 206, 123, 0.15);
+
+    border-radius: var(--erp-radius-lg);
+}
+
+.erp-root .erp-login__feature-text {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--erp-space-1);
+
+    min-width: 0;
+}
+
+.erp-root .erp-login__feature-text strong {
+    color: var(--erp-sidebar-text);
+
+    font-size: var(--erp-text-sm);
+    font-weight: var(--erp-weight-semibold);
+}
+
+.erp-root .erp-login__feature-text p {
+    color: var(--erp-sidebar-muted);
+
+    font-size: var(--erp-text-xs);
+
+    line-height: var(--erp-leading-normal);
+}
+
+
+/* ==============================================
+   Branding Footer
+============================================== */
+
+.erp-root .erp-login__brand-footer {
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: var(--erp-space-2);
+
+    color: var(--erp-sidebar-muted);
+
+    font-size: var(--erp-text-xs);
+}
+
+.erp-root .erp-login__brand-footer strong {
+    color: var(--erp-sidebar-text);
+
+    font-size: var(--erp-text-sm);
+    font-weight: var(--erp-weight-semibold);
+
+    letter-spacing: 0.14em;
+}
+
+
+/* ==============================================
+   Login Workspace
+============================================== */
+
+.erp-root .erp-login__workspace {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 0;
+
+    padding: clamp(24px, 5vw, 80px);
+
+    background-color: var(--erp-surface);
+}
+
+
+/* ==============================================
+   Login Card
+============================================== */
+
+.erp-root .erp-login__card {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--erp-space-8);
+
+    width: 100%;
+    max-width: 440px;
+
+    min-width: 0;
+
+    margin-block: auto;
+
+    padding-block: var(--erp-space-10);
+}
+
+
+/* ==============================================
+   Login Header
+============================================== */
+
+.erp-root .erp-login__header {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--erp-space-3);
+}
+
+.erp-root .erp-login__eyebrow {
+    display: inline-flex;
+    align-items: center;
+
+    gap: var(--erp-space-2);
+
+    color: var(--erp-brand-text);
+
+    font-size: var(--erp-text-xs);
+    font-weight: var(--erp-weight-semibold);
+
+    letter-spacing: 0.12em;
+}
+
+.erp-root .erp-login__header h1 {
+    color: var(--erp-text-primary);
+
+    font-family: var(--erp-font-family);
+
+    font-size: clamp(1.875rem, 3vw, 2.5rem);
+    font-weight: var(--erp-weight-bold);
+
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+}
+
+.erp-root .erp-login__header p {
+    color: var(--erp-text-secondary);
+
+    font-size: var(--erp-text-base);
+
+    line-height: var(--erp-leading-relaxed);
+}
+
+
+/* ==============================================
+   Login Form
+============================================== */
+
+.erp-root .erp-login__form {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--erp-space-5);
+
+    width: 100%;
+    min-width: 0;
+}
+
+.erp-root .erp-login__submit {
+    min-height: 48px;
+
+    margin-top: var(--erp-space-2);
+}
+
+
+/* ==============================================
+   Help Information
+============================================== */
+
+.erp-root .erp-login__help {
+    display: flex;
+    align-items: flex-start;
+
+    gap: var(--erp-space-3);
+
+    padding-top: var(--erp-space-5);
+
+    border-top: 1px solid var(--erp-border);
+
+    color: var(--erp-text-muted);
+}
+
+.erp-root .erp-login__help>svg {
+    flex-shrink: 0;
+
+    margin-top: 2px;
+}
+
+.erp-root .erp-login__help p {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--erp-space-1);
+
+    color: var(--erp-text-secondary);
+
+    font-size: var(--erp-text-sm);
+
+    line-height: var(--erp-leading-normal);
+}
+
+.erp-root .erp-login__help p>span {
+    color: var(--erp-text-muted);
+
+    font-size: var(--erp-text-xs);
+}
+
+
+/* ==============================================
+   Workspace Footer
+============================================== */
+
+.erp-root .erp-login__footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: var(--erp-space-2);
+
+    width: 100%;
+
+    color: var(--erp-text-muted);
+
+    font-size: var(--erp-text-xs);
+
+    text-align: center;
+}
+
+.erp-root .erp-login__access-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--erp-space-2);
+
+    color: var(--erp-text-secondary);
+}
+
+.erp-root .erp-login__access-note svg {
+    color: var(--erp-brand-text);
+
+    flex-shrink: 0;
+}
+
+
+/* ==============================================
+   Mobile Branding
+============================================== */
+
+.erp-root .erp-login__mobile-brand,
+.erp-root .erp-login__mobile-credit {
+    display: none;
+}
+
+
+/* ==============================================
+   Large Desktop & Ultrawide
+============================================== */
+
+@media (min-width: 1920px) {
+
+    .erp-root .erp-login__branding {
+        align-items: center;
+    }
+
+    .erp-root .erp-login__brand-header,
+    .erp-root .erp-login__brand-footer {
+        width: 100%;
+        max-width: 620px;
+    }
+
+    .erp-root .erp-login__card {
+        max-width: 480px;
+    }
+
+}
+
+
+/* ==============================================
+   Tablet & Small Laptop
+============================================== */
+
+@media (max-width: 1023px) {
+
+    .erp-root .erp-login {
+        grid-template-columns:
+            minmax(0, 0.85fr) minmax(0, 1.15fr);
+    }
+
+    .erp-root .erp-login__branding {
+        padding: var(--erp-space-8);
+    }
+
+    .erp-root .erp-login__workspace {
+        padding: var(--erp-space-8);
+    }
+
+    .erp-root .erp-login__brand-title {
+        font-size: clamp(1.875rem, 3.4vw, 2.5rem);
+    }
+
+    .erp-root .erp-login__feature {
+        gap: var(--erp-space-3);
+    }
+
+}
+
+
+/* ==============================================
+   Mobile & Portrait Tablet
+============================================== */
+
+@media (max-width: 767px) {
+
+    .erp-root .erp-login {
+        grid-template-columns: minmax(0, 1fr);
+
+        background-color: var(--erp-bg);
+    }
+
+    .erp-root .erp-login__branding {
+        display: none;
+    }
+
+    .erp-root .erp-login__workspace {
+        min-height: 100vh;
+        min-height: 100dvh;
+
+        padding:
+            max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+
+        background-color: var(--erp-bg);
+    }
+
+    .erp-root .erp-login__mobile-brand {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        gap: var(--erp-space-3);
+
+        width: 100%;
+        max-width: 440px;
+
+        margin-bottom: var(--erp-space-6);
+
+        padding: var(--erp-space-5);
+
+        background-color: var(--erp-sidebar-bg);
+
+        border-radius: var(--erp-radius-xl);
+    }
+
+    .erp-root .erp-login__mobile-brand img {
+        width: 140px;
+        height: auto;
+
+        object-fit: contain;
+    }
+
+    .erp-root .erp-login__mobile-brand span {
+        color: var(--erp-sidebar-muted);
+
+        font-size: var(--erp-text-xs);
+
+        letter-spacing: 0.12em;
+
+        text-align: center;
+    }
+
+    .erp-root .erp-login__card {
+        gap: var(--erp-space-6);
+
+        margin-block: auto;
+
+        padding: var(--erp-space-6);
+
+        background-color: var(--erp-surface);
+
+        border: 1px solid var(--erp-border);
+        border-radius: var(--erp-radius-xl);
+
+        box-shadow: var(--erp-shadow-sm);
+    }
+
+    .erp-root .erp-login__header h1 {
+        font-size: var(--erp-text-3xl);
+    }
+
+    .erp-root .erp-login__footer {
+        margin-top: var(--erp-space-6);
+    }
+
+    .erp-root .erp-login__mobile-credit {
+        display: block;
+
+        margin-top: var(--erp-space-2);
+
+        color: var(--erp-text-secondary);
+
+        font-weight: var(--erp-weight-medium);
+    }
+
+}
+
+
+/* ==============================================
+   Small Mobile Screens
+============================================== */
+
+@media (max-width: 374px) {
+
+    .erp-root .erp-login__workspace {
+        padding-inline:
+            max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+    }
+
+    .erp-root .erp-login__card {
+        padding: var(--erp-space-4);
+    }
+
+    .erp-root .erp-login__header h1 {
+        font-size: var(--erp-text-2xl);
+    }
+
+    .erp-root .erp-login__form {
+        gap: var(--erp-space-4);
+    }
+
+}
+
+
+/* ==============================================
+   Short Landscape Screens
+============================================== */
+
+@media (max-height: 600px) and (min-width: 768px) {
+
+    .erp-root .erp-login__branding {
+        gap: var(--erp-space-6);
+
+        padding-block: var(--erp-space-6);
+    }
+
+    .erp-root .erp-login__features {
+        gap: var(--erp-space-3);
+    }
+
+    .erp-root .erp-login__workspace {
+        padding-block: var(--erp-space-5);
+    }
+
+    .erp-root .erp-login__card {
+        padding-block: var(--erp-space-6);
+    }
+
+}
+
+
+/* ==============================================
+   Reduced Motion
+============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .erp-root .erp-login__card {
+        animation: none;
+    }
+
+}
+
+
+/* ==============================================
+   High Contrast Mode
+============================================== */
+
+@media (forced-colors: active) {
+
+    .erp-root .erp-login__branding,
+    .erp-root .erp-login__mobile-brand,
+    .erp-root .erp-login__card {
+        border: 1px solid CanvasText;
+    }
+
+    .erp-root .erp-login__decoration {
+        display: none;
+    }
+
+}
+
+/* ==============================================
+   HAPPUS Logo Size Refinement
+============================================== */
+
+.erp-root .erp-login__brand-header {
+    gap: var(--erp-space-2);
+}
+
+.erp-root .erp-login__brand-header .erp-login__logo {
+    display: block;
+
+    width: 350px;
+    max-width: 100%;
+    height: 80px;
+
+    object-fit: cover;
+    object-position: center 52%;
+}
+
+
+/* Tablet */
+
+@media (max-width: 1023px) {
+
+    .erp-root .erp-login__brand-header .erp-login__logo {
+        width: 280px;
+        height: 65px;
+    }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 767px) {
+
+    .erp-root .erp-login__mobile-brand img {
+        width: 250px;
+        max-width: 100%;
+        height: 60px;
+
+        object-fit: cover;
+        object-position: center 52%;
+    }
+
+}
+
+/* HAPPUS Logo & Tagline Alignment */
+
+.erp-root .erp-login__brand-header {
+    width: 350px;
+    max-width: 100%;
+
+    align-items: center;
+    gap: 4px;
+}
+
+.erp-root .erp-login__brand-label {
+    width: 100%;
+
+    color: #d4af37;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    letter-spacing: 0.20em;
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+/* Tablet */
+
+@media (max-width: 1023px) {
+    .erp-root .erp-login__brand-header {
+        width: 280px;
+    }
+
+    .erp-root .erp-login__brand-label {
+        font-size: 11px;
+        letter-spacing: 0.16em;
+    }
+}
+
+/* Mobile */
+
+.erp-root .erp-login__mobile-brand span {
+    color: #d4af37;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-align: center;
+}

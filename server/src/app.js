@@ -20,6 +20,7 @@ const csrfProtection = require(
 );
 
 const healthRoutes = require("./routes/health.routes");
+const authRoutes = require("./routes/auth.routes");
 
 const app = express();
 // Application Lifecycle State
@@ -60,6 +61,9 @@ app.use("/api", csrfProtection);
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true, limit: "1mb" }));
 app.use(cookieParser());
+
+// Authentication Routes
+app.use("/api/auth", authRoutes);
 
 
 // Health Check

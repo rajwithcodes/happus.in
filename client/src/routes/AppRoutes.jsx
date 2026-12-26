@@ -1,4 +1,10 @@
-import { Routes, Route } from "react-router-dom";
+import { lazy, Suspense } from "react";
+
+import {
+    Routes,
+    Route,
+    Navigate,
+} from "react-router-dom";
 
 import {
     UtensilsCrossed,
@@ -16,9 +22,84 @@ import Home from "../pages/Home/Home";
 
 import ComingSoon from "../components/common/ComingSoon/ComingSoon";
 
+
+/* ==============================================
+   Lazy-loaded ERP Components
+============================================== */
+
+const ERPRootLayout = lazy(
+    () => import("../erp/layouts/ERPRootLayout")
+);
+
+const ERPLogin = lazy(
+    () => import("../erp/pages/Login/Login")
+);
+
+
+/* ==============================================
+   Application Routes
+============================================== */
+
 const AppRoutes = () => {
     return (
         <Routes>
+
+            {/* ==================================
+                ERP Routes
+            ================================== */}
+
+            <Route
+                path="erp"
+                element={
+                    <Suspense
+                        fallback={
+                            <div
+                                role="status"
+                                aria-live="polite"
+                            >
+                                Loading HAPPUS Workspace...
+                            </div>
+                        }
+                    >
+                        <ERPRootLayout />
+                    </Suspense>
+                }
+            >
+
+                {/* ERP Entry */}
+                <Route
+                    index
+                    element={
+                        <Navigate
+                            to="/erp/login"
+                            replace
+                        />
+                    }
+                />
+
+                {/* Staff Login */}
+                <Route
+                    path="login"
+                    element={<ERPLogin />}
+                />
+
+                {/* Unknown ERP Routes */}
+                <Route
+                    path="*"
+                    element={
+                        <Navigate
+                            to="/erp/login"
+                            replace
+                        />
+                    }
+                />
+
+            </Route>
+
+
+            {/* ==================================
+                Public Website Routes
+            ================================== */}
 
             <Route element={<MainLayout />}>
 
@@ -111,7 +192,7 @@ const AppRoutes = () => {
                     }
                 />
 
-                {/* Unknown Routes */}
+                {/* Unknown Public Routes */}
                 <Route
                     path="*"
                     element={

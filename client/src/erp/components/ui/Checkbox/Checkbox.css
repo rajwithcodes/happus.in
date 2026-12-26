@@ -1,0 +1,137 @@
+/* ==============================================
+   Checkbox Container
+============================================== */
+
+.erp-root .erp-checkbox {
+    display: flex;
+    flex-direction: column;
+
+    width: fit-content;
+    max-width: 100%;
+    min-width: 0;
+}
+
+
+/* ==============================================
+   Checkbox Label
+============================================== */
+
+.erp-root .erp-checkbox__label {
+    display: flex;
+    align-items: flex-start;
+
+    gap: var(--erp-space-3);
+
+    min-height: var(--erp-control-sm);
+    padding-block: var(--erp-space-2);
+
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+
+/* ==============================================
+   Native Checkbox
+============================================== */
+
+.erp-root .erp-checkbox__input {
+    appearance: auto;
+
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+
+    accent-color: var(--erp-brand-text);
+
+    cursor: pointer;
+}
+
+
+/* ==============================================
+   Label Text
+============================================== */
+
+.erp-root .erp-checkbox__text {
+    min-width: 0;
+
+    color: var(--erp-text-primary);
+
+    font-size: var(--erp-text-sm);
+    font-weight: var(--erp-weight-medium);
+    line-height: var(--erp-leading-normal);
+
+    overflow-wrap: anywhere;
+}
+
+.erp-root .erp-checkbox__required {
+    color: var(--erp-danger);
+}
+
+
+/* ==============================================
+   Keyboard Focus
+============================================== */
+
+.erp-root .erp-checkbox__input:focus-visible {
+    outline: 2px solid var(--erp-border-focus);
+    outline-offset: 3px;
+}
+
+
+/* ==============================================
+   Description and Validation
+============================================== */
+
+.erp-root .erp-checkbox__description,
+.erp-root .erp-checkbox__error {
+    padding-inline-start: 32px;
+
+    font-size: var(--erp-text-xs);
+    line-height: var(--erp-leading-normal);
+
+    overflow-wrap: anywhere;
+}
+
+.erp-root .erp-checkbox__description {
+    color: var(--erp-text-muted);
+}
+
+.erp-root .erp-checkbox__error {
+    color: var(--erp-danger);
+}
+
+.erp-root .erp-checkbox--error .erp-checkbox__input {
+    accent-color: var(--erp-danger);
+    outline: 1px solid var(--erp-danger);
+    outline-offset: 1px;
+}
+
+
+/* ==============================================
+   Disabled State
+============================================== */
+
+.erp-root .erp-checkbox--disabled .erp-checkbox__label,
+.erp-root .erp-checkbox--disabled .erp-checkbox__input {
+    cursor: not-allowed;
+}
+
+.erp-root .erp-checkbox--disabled .erp-checkbox__text {
+    color: var(--erp-text-disabled);
+}
+
+
+/* ==============================================
+   Touchscreen Support
+============================================== */
+
+@media (pointer: coarse),
+(max-width: 767px) {
+
+    .erp-root .erp-checkbox__label {
+        min-height: var(--erp-control-md);
+        padding-block: 12px;
+    }
+
+}

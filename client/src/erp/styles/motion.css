@@ -1,0 +1,286 @@
+/* ==============================================
+   ERP Animation Keyframes
+============================================== */
+
+@keyframes erp-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+@keyframes erp-slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+@keyframes erp-slide-down {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+@keyframes erp-scale-in {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+@keyframes erp-slide-right {
+    from {
+        opacity: 0;
+        transform: translateX(-12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+@keyframes erp-slide-left {
+    from {
+        opacity: 0;
+        transform: translateX(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+@keyframes erp-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+@keyframes erp-shimmer {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(100%);
+    }
+}
+
+
+@keyframes erp-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.55;
+    }
+}
+
+
+/* ==============================================
+   Entrance Animations
+============================================== */
+
+.erp-root .erp-animate-fade {
+    animation:
+        erp-fade-in var(--erp-duration-normal) var(--erp-ease-enter) both;
+}
+
+
+.erp-root .erp-animate-slide-up {
+    animation:
+        erp-slide-up var(--erp-duration-normal) var(--erp-ease-enter) both;
+}
+
+
+.erp-root .erp-animate-slide-down {
+    animation:
+        erp-slide-down var(--erp-duration-normal) var(--erp-ease-enter) both;
+}
+
+
+.erp-root .erp-animate-scale {
+    animation:
+        erp-scale-in var(--erp-duration-slow) var(--erp-ease-enter) both;
+}
+
+
+.erp-root .erp-animate-slide-right {
+    animation:
+        erp-slide-right var(--erp-duration-slow) var(--erp-ease-enter) both;
+}
+
+
+.erp-root .erp-animate-slide-left {
+    animation:
+        erp-slide-left var(--erp-duration-slow) var(--erp-ease-enter) both;
+}
+
+
+/* ==============================================
+   Interactive Feedback
+============================================== */
+
+.erp-root .erp-interactive {
+    transition:
+        background-color var(--erp-duration-fast) var(--erp-ease-standard),
+
+        color var(--erp-duration-fast) var(--erp-ease-standard),
+
+        border-color var(--erp-duration-fast) var(--erp-ease-standard),
+
+        box-shadow var(--erp-duration-normal) var(--erp-ease-standard),
+
+        transform var(--erp-duration-fast) var(--erp-ease-standard);
+}
+
+
+/* ==============================================
+   Press Feedback
+============================================== */
+
+.erp-root .erp-pressable {
+    transition:
+        transform var(--erp-duration-fast) var(--erp-ease-standard);
+
+    touch-action: manipulation;
+}
+
+
+.erp-root .erp-pressable:active:not(:disabled):not([aria-disabled="true"]) {
+    transform: scale(0.98);
+}
+
+
+/* ==============================================
+   Hover Feedback
+   Only for devices supporting actual hover
+============================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .erp-root .erp-hover-lift {
+        transition:
+            transform var(--erp-duration-normal) var(--erp-ease-standard),
+
+            box-shadow var(--erp-duration-normal) var(--erp-ease-standard);
+    }
+
+    .erp-root .erp-hover-lift:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--erp-shadow-md);
+    }
+
+}
+
+
+/* ==============================================
+   Loading Spinner
+============================================== */
+
+.erp-root .erp-animate-spin {
+    animation: erp-spin 800ms linear infinite;
+}
+
+
+/* ==============================================
+   Skeleton Loading
+============================================== */
+
+.erp-root .erp-skeleton {
+    position: relative;
+
+    overflow: hidden;
+
+    background-color: var(--erp-surface-active);
+
+    border-radius: var(--erp-radius-sm);
+}
+
+
+.erp-root .erp-skeleton::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.65),
+            transparent);
+
+    animation: erp-shimmer 1500ms linear infinite;
+
+    pointer-events: none;
+}
+
+
+/* ==============================================
+   Optional Status Pulse
+============================================== */
+
+.erp-root .erp-animate-pulse {
+    animation: erp-pulse 1800ms ease-in-out infinite;
+}
+
+
+/* ==============================================
+   Reduced Motion Accessibility
+============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .erp-root :is(.erp-animate-fade,
+        .erp-animate-slide-up,
+        .erp-animate-slide-down,
+        .erp-animate-scale,
+        .erp-animate-slide-right,
+        .erp-animate-slide-left,
+        .erp-animate-spin,
+        .erp-animate-pulse) {
+        animation: none !important;
+    }
+
+    .erp-root .erp-skeleton::after {
+        animation: none !important;
+        display: none;
+    }
+
+    .erp-root .erp-pressable:active,
+    .erp-root .erp-hover-lift:hover {
+        transform: none;
+    }
+
+}

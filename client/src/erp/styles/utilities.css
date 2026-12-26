@@ -1,0 +1,381 @@
+/* ==============================================
+   Page Container
+============================================== */
+
+.erp-root .erp-page {
+    width: 100%;
+    min-width: 0;
+    max-width: var(--erp-content-max-width);
+
+    margin-inline: auto;
+    padding: var(--erp-page-padding);
+}
+
+
+/* ==============================================
+   Flex Layouts
+============================================== */
+
+.erp-root .erp-flex {
+    display: flex;
+    min-width: 0;
+}
+
+.erp-root .erp-flex-column {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.erp-root .erp-flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.erp-root .erp-flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--erp-space-3);
+}
+
+.erp-root .erp-flex-wrap {
+    flex-wrap: wrap;
+}
+
+.erp-root .erp-flex-grow {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.erp-root .erp-flex-shrink-0 {
+    flex-shrink: 0;
+}
+
+
+/* ==============================================
+   Vertical Stack
+============================================== */
+
+.erp-root .erp-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--erp-content-gap);
+    min-width: 0;
+}
+
+.erp-root .erp-stack-sm {
+    display: flex;
+    flex-direction: column;
+    gap: var(--erp-space-2);
+    min-width: 0;
+}
+
+
+/* ==============================================
+   Responsive Grid
+============================================== */
+
+.erp-root .erp-grid {
+    display: grid;
+    gap: var(--erp-content-gap);
+    min-width: 0;
+}
+
+.erp-root .erp-grid>* {
+    min-width: 0;
+}
+
+.erp-root .erp-grid-2 {
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+}
+
+.erp-root .erp-grid-3 {
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+}
+
+.erp-root .erp-grid-4 {
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+}
+
+.erp-root .erp-grid-6 {
+    grid-template-columns:
+        repeat(6, minmax(0, 1fr));
+}
+
+
+/* ==============================================
+   Fluid Auto-Fit Grid
+============================================== */
+
+.erp-root .erp-grid-auto {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit,
+            minmax(min(100%, 240px), 1fr));
+
+    gap: var(--erp-content-gap);
+    min-width: 0;
+}
+
+.erp-root .erp-grid-auto>* {
+    min-width: 0;
+}
+
+
+/* ==============================================
+   Grid Span
+============================================== */
+
+.erp-root .erp-span-full {
+    grid-column: 1 / -1;
+}
+
+
+/* ==============================================
+   Gap Utilities
+============================================== */
+
+.erp-root .erp-gap-1 {
+    gap: var(--erp-space-1);
+}
+
+.erp-root .erp-gap-2 {
+    gap: var(--erp-space-2);
+}
+
+.erp-root .erp-gap-3 {
+    gap: var(--erp-space-3);
+}
+
+.erp-root .erp-gap-4 {
+    gap: var(--erp-space-4);
+}
+
+.erp-root .erp-gap-6 {
+    gap: var(--erp-space-6);
+}
+
+.erp-root .erp-gap-8 {
+    gap: var(--erp-space-8);
+}
+
+
+/* ==============================================
+   Width and Overflow
+============================================== */
+
+.erp-root .erp-w-full {
+    width: 100%;
+}
+
+.erp-root .erp-min-w-0 {
+    min-width: 0;
+}
+
+.erp-root .erp-max-w-full {
+    max-width: 100%;
+}
+
+.erp-root .erp-scroll-x {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+.erp-root .erp-scroll-y {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+}
+
+
+/* ==============================================
+   Text Utilities
+============================================== */
+
+.erp-root .erp-text-truncate {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.erp-root .erp-text-wrap {
+    overflow-wrap: anywhere;
+}
+
+.erp-root .erp-text-nowrap {
+    white-space: nowrap;
+}
+
+.erp-root .erp-text-center {
+    text-align: center;
+}
+
+.erp-root .erp-text-end {
+    text-align: end;
+}
+
+.erp-root .erp-text-muted {
+    color: var(--erp-text-muted);
+}
+
+.erp-root .erp-tabular-numbers {
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ==============================================
+   Screen Reader Only
+============================================== */
+
+.erp-root .erp-sr-only {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* ==============================================
+   Responsive Visibility
+============================================== */
+
+.erp-root .erp-mobile-only {
+    display: none;
+}
+
+
+/* ==============================================
+   Safe Area Support
+============================================== */
+
+.erp-root .erp-safe-bottom {
+    padding-bottom:
+        max(var(--erp-space-4),
+            env(safe-area-inset-bottom, 0px));
+}
+
+.erp-root .erp-safe-inline {
+    padding-left:
+        max(var(--erp-space-4),
+            env(safe-area-inset-left, 0px));
+
+    padding-right:
+        max(var(--erp-space-4),
+            env(safe-area-inset-right, 0px));
+}
+
+
+/* ==============================================
+   Compact Desktop
+============================================== */
+
+@media (max-width: 1279px) {
+
+    .erp-root .erp-grid-6 {
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ==============================================
+   Tablet
+============================================== */
+
+@media (max-width: 1023px) {
+
+    .erp-root .erp-grid-4 {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .erp-root .erp-grid-3 {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .erp-root .erp-grid-6 {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ==============================================
+   Mobile
+============================================== */
+
+@media (max-width: 767px) {
+
+    .erp-root .erp-grid-2,
+    .erp-root .erp-grid-3,
+    .erp-root .erp-grid-4 {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .erp-root .erp-grid-6 {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .erp-root .erp-desktop-only {
+        display: none;
+    }
+
+    .erp-root .erp-mobile-only {
+        display: revert;
+    }
+
+    .erp-root .erp-mobile-stack {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .erp-root .erp-mobile-full {
+        width: 100%;
+    }
+
+}
+
+
+/* ==============================================
+   Small Mobile
+============================================== */
+
+@media (max-width: 374px) {
+
+    .erp-root .erp-page {
+        padding: var(--erp-space-3);
+    }
+
+    .erp-root .erp-grid-6 {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+}

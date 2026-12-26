@@ -1,0 +1,210 @@
+/* ==============================================
+   Base Skeleton
+============================================== */
+
+.erp-root .erp-skeleton {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+
+    background-color: var(--erp-border);
+
+    pointer-events: none;
+    user-select: none;
+}
+
+
+/* ==============================================
+   Text Skeleton
+============================================== */
+
+.erp-root .erp-skeleton--text {
+    height: 12px;
+
+    border-radius: var(--erp-radius-sm);
+}
+
+
+/* ==============================================
+   Rectangular Skeleton
+============================================== */
+
+.erp-root .erp-skeleton--rectangular {
+    height: 100px;
+
+    border-radius: 0;
+}
+
+
+/* ==============================================
+   Rounded Skeleton
+============================================== */
+
+.erp-root .erp-skeleton--rounded {
+    height: 100px;
+
+    border-radius: var(--erp-radius-md);
+}
+
+
+/* ==============================================
+   Circular Skeleton
+============================================== */
+
+.erp-root .erp-skeleton--circular {
+    width: 40px;
+    height: 40px;
+
+    border-radius: var(--erp-radius-full);
+}
+
+
+/* ==============================================
+   Shimmer Animation
+============================================== */
+
+.erp-root .erp-skeleton--shimmer::after {
+    position: absolute;
+
+    inset: 0;
+
+    content: "";
+
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.55) 50%,
+            transparent 100%);
+
+    transform: translateX(-100%);
+
+    animation:
+        erp-skeleton-shimmer 1600ms ease-in-out infinite;
+}
+
+@keyframes erp-skeleton-shimmer {
+
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+
+}
+
+
+/* ==============================================
+   Pulse Animation
+============================================== */
+
+.erp-root .erp-skeleton--pulse {
+    animation:
+        erp-skeleton-pulse 1600ms ease-in-out infinite;
+}
+
+@keyframes erp-skeleton-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.45;
+    }
+
+}
+
+
+/* ==============================================
+   Multiple Text Lines
+============================================== */
+
+.erp-root .erp-skeleton-text {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--erp-space-2);
+
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* ==============================================
+   Skeleton Group
+============================================== */
+
+.erp-root .erp-skeleton-group,
+.erp-root .erp-skeleton-group__content {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* ==============================================
+   Screen Reader Label
+============================================== */
+
+.erp-root .erp-skeleton__sr-only {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip-path: inset(50%);
+
+    white-space: nowrap;
+
+    border: 0;
+}
+
+
+/* ==============================================
+   Reduced Motion
+============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .erp-root .erp-skeleton--shimmer::after {
+        display: none;
+        animation: none;
+    }
+
+    .erp-root .erp-skeleton--pulse {
+        animation: none;
+    }
+
+}
+
+
+/* ==============================================
+   High Contrast Mode
+============================================== */
+
+@media (forced-colors: active) {
+
+    .erp-root .erp-skeleton {
+        background-color: Canvas;
+        border: 1px solid GrayText;
+    }
+
+    .erp-root .erp-skeleton--shimmer::after {
+        display: none;
+    }
+
+}
