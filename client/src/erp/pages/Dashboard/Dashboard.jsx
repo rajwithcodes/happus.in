@@ -1,4 +1,4 @@
-import { Navigate } from "react-router-dom";
+
 
 import {
     LayoutDashboard,
@@ -16,27 +16,11 @@ import "./Dashboard.css";
 
 const Dashboard = () => {
 
-    const {
-        user,
-        isAuthenticated,
-    } = useAuth();
-
+    const { user } = useAuth();
 
     // Temporary authentication guard.
     // Centralized route protection will be added in F6.
 
-    if (!isAuthenticated) {
-
-        return (
-
-            <Navigate
-                to="/erp/login"
-                replace
-            />
-
-        );
-
-    }
 
 
     return (

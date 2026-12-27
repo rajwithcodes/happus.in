@@ -3,7 +3,6 @@ import {
     useState,
     useRef,
 } from "react";
-import { Navigate } from "react-router-dom";
 
 import {
     UserRound,
@@ -274,22 +273,7 @@ const Login = () => {
         }
 
     }
-    // ==================================================
-    // Redirect authenticated staff
-    // ==================================================
 
-    if (isAuthenticated) {
-
-        return (
-
-            <Navigate
-                to="/erp/dashboard"
-                replace
-            />
-
-        );
-
-    }
 
 
     return (

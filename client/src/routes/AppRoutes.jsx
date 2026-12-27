@@ -23,6 +23,14 @@ import WorkspaceLoader from "../erp/components/common/WorkspaceLoader/WorkspaceL
 
 import ComingSoon from "../components/common/ComingSoon/ComingSoon";
 
+import RequireAuth from "../erp/guards/RequireAuth";
+
+import RequireGuest from "../erp/guards/RequireGuest";
+
+import RequirePermission from "../erp/guards/RequirePermission";
+
+import { ERP_PERMISSIONS } from "../erp/constants/permissions";
+
 
 /* ==============================================
    Lazy-loaded ERP Components
@@ -38,6 +46,9 @@ const ERPLogin = lazy(
 const ERPDashboard = lazy(
     () => import("../erp/pages/Dashboard/Dashboard")
 );
+const ERPAccessDenied = lazy(
+    () => import("../erp/pages/AccessDenied/AccessDenied")
+);
 
 
 /* ==============================================
@@ -49,8 +60,8 @@ const AppRoutes = () => {
         <Routes>
 
             {/* ==================================
-                ERP Routes
-            ================================== */}
+    ERP Routes
+================================== */}
 
             <Route
                 path="erp"
@@ -68,6 +79,7 @@ const AppRoutes = () => {
             >
 
                 {/* ERP Entry */}
+
                 <Route
                     index
                     element={
@@ -78,20 +90,55 @@ const AppRoutes = () => {
                     }
                 />
 
-                {/* Staff Login */}
-                <Route
-                    path="login"
-                    element={<ERPLogin />}
-                />
 
-                {/* ERP Dashboard */}
-                <Route
-                    path="dashboard"
-                    element={<ERPDashboard />}
-                />
+                {/* Guest-only routes */}
+
+                <Route element={<RequireGuest />}>
+
+                    <Route
+                        path="login"
+                        element={<ERPLogin />}
+                    />
+
+                </Route>
 
 
-                {/* Unknown ERP Routes */}
+                {/* Authenticated staff routes */}
+
+                <Route element={<RequireAuth />}>
+
+                    {/* Access denied */}
+
+                    <Route
+                        path="access-denied"
+                        element={<ERPAccessDenied />}
+                    />
+
+
+                    {/* Dashboard permission protection */}
+
+                    <Route
+                        element={
+                            <RequirePermission
+                                permissions={[
+                                    ERP_PERMISSIONS.DASHBOARD_VIEW,
+                                ]}
+                            />
+                        }
+                    >
+
+                        <Route
+                            path="dashboard"
+                            element={<ERPDashboard />}
+                        />
+
+                    </Route>
+
+                </Route>
+
+
+                {/* Unknown ERP routes */}
+
                 <Route
                     path="*"
                     element={
