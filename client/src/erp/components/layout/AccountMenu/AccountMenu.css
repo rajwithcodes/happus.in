@@ -1,0 +1,374 @@
+/* ==============================================
+   Account Menu Container
+============================================== */
+
+.erp-root .erp-account-menu {
+    position: relative;
+    flex-shrink: 0;
+}
+
+
+/* ==============================================
+   Account Trigger
+============================================== */
+
+.erp-root .erp-account-menu__trigger {
+    display: flex;
+    align-items: center;
+
+    gap: var(--erp-space-3);
+
+    min-height: var(--erp-control-md);
+
+    padding: var(--erp-space-1) var(--erp-space-2);
+
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: var(--erp-radius-md);
+
+    color: var(--erp-text-primary);
+
+    cursor: pointer;
+    touch-action: manipulation;
+
+    transition:
+        background-color var(--erp-duration-fast),
+        border-color var(--erp-duration-fast);
+}
+
+.erp-root .erp-account-menu__identity {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+    max-width: 160px;
+
+    gap: 2px;
+}
+
+.erp-root .erp-account-menu__name {
+    width: 100%;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    font-size: var(--erp-text-sm);
+    font-weight: var(--erp-weight-semibold);
+}
+
+.erp-root .erp-account-menu__role {
+    width: 100%;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    font-size: var(--erp-text-xs);
+    color: var(--erp-text-muted);
+}
+
+.erp-root .erp-account-menu__chevron {
+    flex-shrink: 0;
+
+    color: var(--erp-text-muted);
+
+    transition: transform var(--erp-duration-fast);
+}
+
+.erp-root .erp-account-menu__chevron--open {
+    transform: rotate(180deg);
+}
+
+
+/* ==============================================
+   Account Dropdown
+============================================== */
+
+.erp-root .erp-account-menu__dropdown {
+    position: absolute;
+
+    inset-inline-end: 0;
+    top: calc(100% + var(--erp-space-3));
+
+    z-index: var(--erp-z-dropdown);
+
+    width: 300px;
+    max-width: calc(100vw - 24px);
+
+    max-height: calc(100dvh - 100px);
+    overflow-y: auto;
+
+    padding: var(--erp-space-2);
+
+    background: var(--erp-surface);
+
+    border: 1px solid var(--erp-border);
+    border-radius: var(--erp-radius-lg);
+
+    box-shadow: var(--erp-shadow-lg);
+
+    animation: erp-account-menu-enter var(--erp-duration-fast) var(--erp-ease-enter) both;
+}
+
+.erp-root .erp-account-menu__dropdown[hidden] {
+    display: none;
+}
+
+
+/* ==============================================
+   Account Profile
+============================================== */
+
+.erp-root .erp-account-menu__profile {
+    display: flex;
+    align-items: center;
+
+    gap: var(--erp-space-3);
+    padding: var(--erp-space-3);
+}
+
+.erp-root .erp-account-menu__profile-details {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    gap: var(--erp-space-1);
+
+    overflow-wrap: anywhere;
+}
+
+.erp-root .erp-account-menu__profile-details strong {
+    color: var(--erp-text-primary);
+    font-size: var(--erp-text-base);
+}
+
+.erp-root .erp-account-menu__profile-details span {
+    color: var(--erp-text-muted);
+    font-size: var(--erp-text-xs);
+}
+
+.erp-root .erp-account-menu__roles {
+    display: flex;
+    align-items: center;
+
+    gap: var(--erp-space-2);
+
+    margin: var(--erp-space-2);
+    padding: var(--erp-space-2) var(--erp-space-3);
+
+    background: var(--erp-brand-light);
+    color: var(--erp-brand-text);
+
+    border-radius: var(--erp-radius-sm);
+
+    font-size: var(--erp-text-xs);
+    font-weight: var(--erp-weight-medium);
+
+    overflow-wrap: anywhere;
+}
+
+.erp-root .erp-account-menu__roles svg {
+    flex-shrink: 0;
+}
+
+.erp-root .erp-account-menu__divider {
+    height: 1px;
+
+    margin-block: var(--erp-space-2);
+
+    background: var(--erp-border);
+}
+
+
+/* ==============================================
+   Account Actions
+============================================== */
+
+.erp-root .erp-account-menu__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--erp-space-1);
+}
+
+.erp-root .erp-account-menu__action {
+    display: flex;
+    align-items: center;
+
+    gap: var(--erp-space-3);
+
+    width: 100%;
+    min-height: var(--erp-control-md);
+
+    padding: var(--erp-space-2) var(--erp-space-3);
+
+    background: transparent;
+    color: var(--erp-text-secondary);
+
+    border: 1px solid transparent;
+    border-radius: var(--erp-radius-md);
+
+    font-size: var(--erp-text-sm);
+
+    text-align: start;
+
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.erp-root .erp-account-menu__action svg {
+    flex-shrink: 0;
+}
+
+.erp-root .erp-account-menu__action--danger {
+    color: #b91c1c;
+}
+
+
+/* ==============================================
+   Confirmation Dialog
+============================================== */
+
+.erp-root .erp-account-menu__confirmation-text {
+    margin: 0;
+
+    color: var(--erp-text-secondary);
+
+    font-size: var(--erp-text-sm);
+    line-height: var(--erp-leading-relaxed);
+}
+
+.erp-root .erp-account-menu__confirmation-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+
+    width: 100%;
+    gap: var(--erp-space-3);
+}
+
+.erp-root .erp-account-menu__cancel,
+.erp-root .erp-account-menu__confirm {
+    flex: 1 1 100px;
+
+    min-height: var(--erp-control-md);
+
+    padding: var(--erp-space-2) var(--erp-space-4);
+
+    border: 1px solid var(--erp-border);
+    border-radius: var(--erp-radius-md);
+
+    font-size: var(--erp-text-sm);
+    font-weight: var(--erp-weight-semibold);
+
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.erp-root .erp-account-menu__cancel {
+    background: var(--erp-surface);
+    color: var(--erp-text-primary);
+}
+
+.erp-root .erp-account-menu__confirm {
+    background: #b91c1c;
+    color: #ffffff;
+    border-color: #b91c1c;
+}
+
+
+/* ==============================================
+   Interaction States
+============================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .erp-root .erp-account-menu__trigger:not(:disabled):hover,
+    .erp-root .erp-account-menu__action:not(:disabled):hover,
+    .erp-root .erp-account-menu__cancel:not(:disabled):hover {
+        background: var(--erp-surface-hover);
+        border-color: var(--erp-border);
+    }
+
+    .erp-root .erp-account-menu__confirm:not(:disabled):hover {
+        background: #991b1b;
+    }
+
+}
+
+.erp-root .erp-account-menu button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.erp-root .erp-account-menu button:focus-visible {
+    outline: 2px solid var(--erp-border-focus);
+    outline-offset: 2px;
+}
+
+
+/* ==============================================
+   Responsive Layout
+============================================== */
+
+@media (width < 768px) {
+
+    .erp-root .erp-account-menu__identity,
+    .erp-root .erp-account-menu__chevron {
+        display: none;
+    }
+
+    .erp-root .erp-account-menu__trigger {
+        min-width: var(--erp-control-md);
+        justify-content: center;
+        padding: var(--erp-space-1);
+    }
+
+}
+
+
+/* ==============================================
+   Dropdown Animation
+============================================== */
+
+@keyframes erp-account-menu-enter {
+
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .erp-root .erp-account-menu__dropdown {
+        animation: none;
+    }
+
+    .erp-root .erp-account-menu__trigger,
+    .erp-root .erp-account-menu__chevron {
+        transition: none;
+    }
+
+}
+
+@media (forced-colors: active) {
+
+    .erp-root .erp-account-menu__dropdown,
+    .erp-root .erp-account-menu button {
+        border: 1px solid ButtonText;
+    }
+
+    .erp-root .erp-account-menu button:focus-visible {
+        outline: 2px solid Highlight;
+    }
+
+}

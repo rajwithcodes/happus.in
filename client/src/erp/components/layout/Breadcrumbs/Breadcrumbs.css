@@ -1,0 +1,56 @@
+.erp-root .erp-breadcrumbs {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.erp-root .erp-breadcrumbs__list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: var(--erp-space-2);
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+
+    font-size: var(--erp-text-xs);
+    color: var(--erp-text-muted);
+}
+
+.erp-root .erp-breadcrumbs__list li {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+    gap: var(--erp-space-2);
+
+    overflow-wrap: anywhere;
+}
+
+.erp-root .erp-breadcrumbs__list svg {
+    flex-shrink: 0;
+}
+
+.erp-root .erp-breadcrumbs__current {
+    color: var(--erp-text-primary);
+    font-weight: var(--erp-weight-medium);
+}
+
+@media (width < 1024px) {
+
+    .erp-root .erp-breadcrumbs__group {
+        display: none;
+    }
+
+}
+
+@media (width < 768px) {
+
+    .erp-root .erp-breadcrumbs__root,
+    .erp-root .erp-breadcrumbs__current svg {
+        display: none;
+    }
+
+}

@@ -242,3 +242,36 @@
     }
 
 }
+
+/* ==============================================
+   Responsive Workspace Identity
+============================================== */
+
+.erp-root .erp-navbar__leading {
+    flex: 1 1 auto;
+}
+
+.erp-root .erp-navbar__workspace {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.erp-root .erp-navbar__workspace-title {
+    font-size: var(--erp-text-base);
+}
+
+@media (width < 768px) {
+
+    .erp-root .erp-navbar__workspace-title {
+        font-size: var(--erp-text-sm);
+    }
+
+    .erp-root .erp-navbar {
+        padding-inline-start: max(var(--erp-space-3),
+                env(safe-area-inset-left, 0px));
+
+        padding-inline-end: max(var(--erp-space-3),
+                env(safe-area-inset-right, 0px));
+    }
+
+}

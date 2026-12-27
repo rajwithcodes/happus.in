@@ -12,6 +12,12 @@ import Tooltip from "../../ui/Tooltip/Tooltip";
 
 import "./Navbar.css";
 
+import AccountMenu from "../AccountMenu/AccountMenu";
+
+import Breadcrumbs from "../Breadcrumbs/Breadcrumbs";
+
+import { usePageMetadata } from "../../../hooks/usePageMetadata";
+
 
 // ==================================================
 // ERP Navbar
@@ -32,6 +38,10 @@ export default function Navbar({
     // ==============================================
     // Resolve Navigation Control
     // ==============================================
+    const {
+        pageTitle,
+        groupTitle,
+    } = usePageMetadata();
 
     const ToggleIcon = isMobile
 
@@ -164,15 +174,18 @@ export default function Navbar({
 
                     </span>
 
-                    <span className="erp-navbar__workspace-caption">
+                    <Breadcrumbs
 
-                        Restaurant Management
+                        pageTitle={pageTitle}
 
-                    </span>
+                        groupTitle={groupTitle}
+
+                    />
 
                 </div>
 
             </div>
+            <AccountMenu />
 
         </header>
 
