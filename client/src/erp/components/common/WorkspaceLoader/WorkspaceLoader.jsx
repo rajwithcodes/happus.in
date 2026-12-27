@@ -9,11 +9,20 @@ export default function WorkspaceLoader({
 
     message = "Preparing your workspace",
 
+    embedded = false,
+
 }) {
 
     return (
 
-        <div className="happus-workspace-loader">
+        <div
+            className={[
+                "happus-workspace-loader",
+                embedded && "happus-workspace-loader--embedded",
+            ]
+                .filter(Boolean)
+                .join(" ")}
+        >
 
             <div className="happus-workspace-loader__content">
 

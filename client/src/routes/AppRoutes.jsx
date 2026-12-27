@@ -19,14 +19,12 @@ import {
 
 import MainLayout from "../layouts/MainLayout";
 import Home from "../pages/Home/Home";
-import WorkspaceLoader from "../erp/components/common/WorkspaceLoader/WorkspaceLoader";
 
+import WorkspaceLoader from "../erp/components/common/WorkspaceLoader/WorkspaceLoader";
 import ComingSoon from "../components/common/ComingSoon/ComingSoon";
 
 import RequireAuth from "../erp/guards/RequireAuth";
-
 import RequireGuest from "../erp/guards/RequireGuest";
-
 import RequirePermission from "../erp/guards/RequirePermission";
 
 import { ERP_PERMISSIONS } from "../erp/constants/permissions";
@@ -40,12 +38,18 @@ const ERPRootLayout = lazy(
     () => import("../erp/layouts/ERPRootLayout")
 );
 
+const ERPWorkspaceLayout = lazy(
+    () => import("../erp/layouts/ERPWorkspaceLayout")
+);
+
 const ERPLogin = lazy(
     () => import("../erp/pages/Login/Login")
 );
+
 const ERPDashboard = lazy(
     () => import("../erp/pages/Dashboard/Dashboard")
 );
+
 const ERPAccessDenied = lazy(
     () => import("../erp/pages/AccessDenied/AccessDenied")
 );
@@ -56,12 +60,14 @@ const ERPAccessDenied = lazy(
 ============================================== */
 
 const AppRoutes = () => {
+
     return (
+
         <Routes>
 
             {/* ==================================
-    ERP Routes
-================================== */}
+                ERP Routes
+            ================================== */}
 
             <Route
                 path="erp"
@@ -91,7 +97,9 @@ const AppRoutes = () => {
                 />
 
 
-                {/* Guest-only routes */}
+                {/* ==================================
+                    Guest-only Routes
+                ================================== */}
 
                 <Route element={<RequireGuest />}>
 
@@ -103,11 +111,13 @@ const AppRoutes = () => {
                 </Route>
 
 
-                {/* Authenticated staff routes */}
+                {/* ==================================
+                    Authenticated Staff Routes
+                ================================== */}
 
                 <Route element={<RequireAuth />}>
 
-                    {/* Access denied */}
+                    {/* Standalone Access Denied Page */}
 
                     <Route
                         path="access-denied"
@@ -115,29 +125,37 @@ const AppRoutes = () => {
                     />
 
 
-                    {/* Dashboard permission protection */}
+                    {/* ==================================
+                        Protected ERP Workspace
+                    ================================== */}
 
-                    <Route
-                        element={
-                            <RequirePermission
-                                permissions={[
-                                    ERP_PERMISSIONS.DASHBOARD_VIEW,
-                                ]}
-                            />
-                        }
-                    >
+                    <Route element={<ERPWorkspaceLayout />}>
+
+                        {/* Dashboard Permission Protection */}
 
                         <Route
-                            path="dashboard"
-                            element={<ERPDashboard />}
-                        />
+                            element={
+                                <RequirePermission
+                                    permissions={[
+                                        ERP_PERMISSIONS.DASHBOARD_VIEW,
+                                    ]}
+                                />
+                            }
+                        >
+
+                            <Route
+                                path="dashboard"
+                                element={<ERPDashboard />}
+                            />
+
+                        </Route>
 
                     </Route>
 
                 </Route>
 
 
-                {/* Unknown ERP routes */}
+                {/* Unknown ERP Routes */}
 
                 <Route
                     path="*"
@@ -159,9 +177,15 @@ const AppRoutes = () => {
             <Route element={<MainLayout />}>
 
                 {/* Home */}
-                <Route index element={<Home />} />
+
+                <Route
+                    index
+                    element={<Home />}
+                />
+
 
                 {/* Menu & Order Now */}
+
                 <Route
                     path="menu"
                     element={
@@ -173,7 +197,9 @@ const AppRoutes = () => {
                     }
                 />
 
+
                 {/* Offers */}
+
                 <Route
                     path="offers"
                     element={
@@ -185,7 +211,9 @@ const AppRoutes = () => {
                     }
                 />
 
+
                 {/* About */}
+
                 <Route
                     path="about"
                     element={
@@ -197,7 +225,9 @@ const AppRoutes = () => {
                     }
                 />
 
+
                 {/* Contact */}
+
                 <Route
                     path="contact"
                     element={
@@ -209,7 +239,9 @@ const AppRoutes = () => {
                     }
                 />
 
+
                 {/* User Profile */}
+
                 <Route
                     path="profile"
                     element={
@@ -222,7 +254,9 @@ const AppRoutes = () => {
                     }
                 />
 
+
                 {/* Cart */}
+
                 <Route
                     path="cart"
                     element={
@@ -235,7 +269,9 @@ const AppRoutes = () => {
                     }
                 />
 
+
                 {/* Reservation */}
+
                 <Route
                     path="reservation"
                     element={
@@ -247,7 +283,9 @@ const AppRoutes = () => {
                     }
                 />
 
+
                 {/* Unknown Public Routes */}
+
                 <Route
                     path="*"
                     element={
@@ -263,7 +301,9 @@ const AppRoutes = () => {
             </Route>
 
         </Routes>
+
     );
+
 };
 
 export default AppRoutes;

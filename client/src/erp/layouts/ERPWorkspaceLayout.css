@@ -1,0 +1,162 @@
+/* ==============================================
+   ERP Workspace Container
+============================================== */
+
+.erp-root .erp-workspace {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: stretch;
+
+    width: 100%;
+
+    min-width: 0;
+
+    height: 100vh;
+    height: 100dvh;
+
+    overflow: hidden;
+
+    background-color: var(--erp-bg);
+
+}
+
+
+/* ==============================================
+   Workspace Body
+============================================== */
+
+.erp-root .erp-workspace__body {
+
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1 1 0;
+
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 0;
+
+    overflow: hidden;
+
+}
+
+
+/* ==============================================
+   Main Scrollable Content
+============================================== */
+
+.erp-root .erp-workspace__main {
+
+    position: relative;
+
+    flex: 1 1 auto;
+
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 0;
+
+    overflow-x: hidden;
+
+    overflow-y: auto;
+
+    overscroll-behavior-y: contain;
+
+    scrollbar-gutter: stable;
+
+    scroll-padding-block: var(--erp-space-4);
+
+    background-color: var(--erp-bg);
+
+}
+
+
+/* ==============================================
+   Main Content Keyboard Focus
+============================================== */
+
+.erp-root .erp-workspace__main:focus-visible {
+
+    outline: 2px solid var(--erp-border-focus);
+
+    outline-offset: -2px;
+
+}
+
+
+/* ==============================================
+   Responsive Content Container
+============================================== */
+
+.erp-root .erp-workspace__content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 100%;
+
+    max-width: var(--erp-content-max-width);
+
+    margin-inline: auto;
+
+}
+
+
+/* ==============================================
+   Mobile Workspace
+============================================== */
+
+@media (width < 768px) {
+
+    .erp-root .erp-workspace__main {
+
+        scrollbar-gutter: auto;
+
+        padding-bottom:
+            env(safe-area-inset-bottom, 0px);
+
+    }
+
+}
+
+
+/* ==============================================
+   Reduced Motion
+============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .erp-root .erp-workspace__main {
+
+        scroll-behavior: auto;
+
+    }
+
+}
+
+
+/* ==============================================
+   High Contrast Accessibility
+============================================== */
+
+@media (forced-colors: active) {
+
+    .erp-root .erp-workspace__main:focus-visible {
+
+        outline: 2px solid Highlight;
+
+    }
+
+}

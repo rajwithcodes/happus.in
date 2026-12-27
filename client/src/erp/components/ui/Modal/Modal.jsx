@@ -67,6 +67,7 @@ function lockBodyScroll() {
 ============================================== */
 
 const Modal = ({
+    id,
     open = false,
     onClose,
     title,
@@ -232,6 +233,7 @@ const Modal = ({
 
     return (
         <dialog
+            id={id}
             ref={dialogRef}
             className={modalClassName}
             aria-modal="true"

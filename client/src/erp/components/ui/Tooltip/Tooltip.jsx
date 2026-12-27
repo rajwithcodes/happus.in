@@ -270,6 +270,20 @@ const Tooltip = ({
         typeof content === "string" &&
         content.trim().length > 0;
 
+    /* ==========================================
+Reset Disabled Tooltip State
+========================================== */
+
+    if (!enabled && (open || position !== null || portalTarget !== null)) {
+
+        setOpen(false);
+
+        setPosition(null);
+
+        setPortalTarget(null);
+
+    }
+
 
     /* ==========================================
        Timer Management
@@ -527,10 +541,24 @@ const Tooltip = ({
 
 
     /* ==========================================
-       Lifecycle Cleanup
-    ========================================== */
+    Lifecycle Cleanup
+ ========================================== */
 
     useEffect(() => {
+
+        if (!enabled) {
+
+            clearTimer();
+
+            triggerHoveredRef.current = false;
+
+            tooltipHoveredRef.current = false;
+
+            focusedRef.current = false;
+
+            dismissedRef.current = false;
+
+        }
 
         return clearTimer;
 

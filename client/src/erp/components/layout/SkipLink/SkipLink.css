@@ -1,0 +1,94 @@
+/* ==============================================
+   Accessible Skip Navigation Link
+============================================== */
+
+.erp-root .erp-skip-link {
+
+    position: fixed;
+
+    top: max(var(--erp-space-3),
+            env(safe-area-inset-top, 0px));
+
+    inset-inline-start: max(var(--erp-space-3),
+            env(safe-area-inset-left, 0px));
+
+    z-index: var(--erp-z-toast);
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: var(--erp-control-md);
+
+    max-width: calc(100vw - 32px);
+
+    padding:
+        var(--erp-space-3) var(--erp-space-5);
+
+    background-color: var(--erp-sidebar-bg);
+
+    color: var(--erp-sidebar-active-text);
+
+    border: 2px solid var(--erp-sidebar-active-text);
+
+    border-radius: var(--erp-radius-md);
+
+    box-shadow: var(--erp-shadow-lg);
+
+    font-size: var(--erp-text-sm);
+
+    font-weight: var(--erp-weight-semibold);
+
+    line-height: var(--erp-leading-normal);
+
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+
+    transform: translateY(calc(-100% - 100vh));
+
+}
+
+
+/* ==============================================
+   Visible Keyboard Focus
+============================================== */
+
+.erp-root .erp-skip-link:focus {
+
+    transform: translateY(0);
+
+    outline: 2px solid var(--erp-border-focus);
+
+    outline-offset: 3px;
+
+}
+
+
+/* ==============================================
+   High Contrast Accessibility
+============================================== */
+
+@media (forced-colors: active) {
+
+    .erp-root .erp-skip-link {
+
+        background-color: Canvas;
+
+        color: CanvasText;
+
+        border-color: CanvasText;
+
+        box-shadow: none;
+
+    }
+
+    .erp-root .erp-skip-link:focus {
+
+        outline: 2px solid Highlight;
+
+    }
+
+}

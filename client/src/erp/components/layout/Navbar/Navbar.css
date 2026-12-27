@@ -1,0 +1,244 @@
+/* ==============================================
+   Navbar Container
+============================================== */
+
+.erp-root .erp-navbar {
+    position: relative;
+
+    z-index: var(--erp-z-header);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-shrink: 0;
+
+    width: 100%;
+    min-width: 0;
+
+    min-height: var(--erp-header-height);
+
+    gap: var(--erp-space-4);
+
+    padding:
+        var(--erp-space-2) var(--erp-page-padding);
+
+    background-color: var(--erp-surface);
+
+    border-bottom: 1px solid var(--erp-border);
+}
+
+
+/* ==============================================
+   Leading Section
+============================================== */
+
+.erp-root .erp-navbar__leading {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+
+    gap: var(--erp-space-3);
+}
+
+
+/* ==============================================
+   Sidebar Toggle Button
+============================================== */
+
+.erp-root .erp-navbar__sidebar-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: var(--erp-control-md);
+    height: var(--erp-control-md);
+
+    padding: 0;
+
+    background-color: transparent;
+
+    color: var(--erp-text-secondary);
+
+    border: 1px solid transparent;
+
+    border-radius: var(--erp-radius-md);
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+
+    transition:
+        background-color var(--erp-duration-fast) var(--erp-ease-standard),
+        color var(--erp-duration-fast) var(--erp-ease-standard),
+        border-color var(--erp-duration-fast) var(--erp-ease-standard);
+}
+
+
+/* ==============================================
+   Hover State
+============================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .erp-root .erp-navbar__sidebar-toggle:not(:disabled):hover {
+        background-color: var(--erp-surface-hover);
+
+        color: var(--erp-brand-text);
+
+        border-color: var(--erp-border);
+    }
+
+}
+
+
+/* ==============================================
+   Active State
+============================================== */
+
+.erp-root .erp-navbar__sidebar-toggle:not(:disabled):active {
+    background-color: var(--erp-surface-active);
+}
+
+
+/* ==============================================
+   Keyboard Focus
+============================================== */
+
+.erp-root .erp-navbar__sidebar-toggle:focus-visible {
+    outline: 2px solid var(--erp-border-focus);
+
+    outline-offset: 2px;
+}
+
+
+/* ==============================================
+   Disabled State
+============================================== */
+
+.erp-root .erp-navbar__sidebar-toggle:disabled {
+    color: var(--erp-text-disabled);
+
+    cursor: not-allowed;
+}
+
+
+/* ==============================================
+   Vertical Separator
+============================================== */
+
+.erp-root .erp-navbar__separator {
+    display: block;
+
+    flex-shrink: 0;
+
+    width: 1px;
+    height: 28px;
+
+    background-color: var(--erp-border);
+}
+
+
+/* ==============================================
+   Workspace Identity
+============================================== */
+
+.erp-root .erp-navbar__workspace {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: 2px;
+}
+
+.erp-root .erp-navbar__workspace-title {
+    color: var(--erp-text-primary);
+
+    font-size: var(--erp-text-sm);
+
+    font-weight: var(--erp-weight-bold);
+
+    line-height: var(--erp-leading-tight);
+
+    overflow-wrap: anywhere;
+}
+
+.erp-root .erp-navbar__workspace-caption {
+    color: var(--erp-text-muted);
+
+    font-size: var(--erp-text-xs);
+
+    line-height: var(--erp-leading-normal);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================================
+   Mobile Layout
+============================================== */
+
+@media (max-width: 767px) {
+
+    .erp-root .erp-navbar {
+        padding-inline: var(--erp-space-3);
+
+        gap: var(--erp-space-2);
+    }
+
+    .erp-root .erp-navbar__leading {
+        gap: var(--erp-space-2);
+    }
+
+    .erp-root .erp-navbar__separator {
+        height: 24px;
+    }
+
+}
+
+
+/* ==============================================
+   Small Mobile Screens
+============================================== */
+
+@media (max-width: 374px) {
+
+    .erp-root .erp-navbar__workspace-caption {
+        display: none;
+    }
+
+}
+
+
+/* ==============================================
+   Reduced Motion
+============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .erp-root .erp-navbar__sidebar-toggle {
+        transition: none;
+    }
+
+}
+
+
+/* ==============================================
+   High Contrast Mode
+============================================== */
+
+@media (forced-colors: active) {
+
+    .erp-root .erp-navbar__sidebar-toggle {
+        border-color: ButtonText;
+    }
+
+    .erp-root .erp-navbar__sidebar-toggle:focus-visible {
+        outline: 2px solid Highlight;
+    }
+
+}

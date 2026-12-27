@@ -201,3 +201,29 @@
     }
 
 }
+
+/* ==============================================
+   Embedded Workspace Loading
+============================================== */
+
+.happus-workspace-loader--embedded {
+
+    flex: 1 0 auto;
+
+    min-height: 0;
+
+    min-width: 0;
+
+    padding: clamp(16px, 3vw, 32px);
+
+    background: transparent;
+
+}
+
+.happus-workspace-loader--embedded .happus-workspace-loader__logo {
+
+    max-width: 100%;
+
+    object-fit: contain;
+
+}

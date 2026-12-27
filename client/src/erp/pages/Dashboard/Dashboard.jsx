@@ -1,5 +1,3 @@
-
-
 import {
     LayoutDashboard,
     ShieldCheck,
@@ -18,14 +16,9 @@ const Dashboard = () => {
 
     const { user } = useAuth();
 
-    // Temporary authentication guard.
-    // Centralized route protection will be added in F6.
-
-
-
     return (
 
-        <main className="erp-dashboard">
+        <div className="erp-dashboard">
 
             <section className="erp-dashboard__welcome">
 
@@ -33,32 +26,20 @@ const Dashboard = () => {
                     className="erp-dashboard__icon"
                     aria-hidden="true"
                 >
-
                     <LayoutDashboard size={28} />
-
                 </div>
 
-
                 <span className="erp-dashboard__eyebrow">
-
                     HAPPUS WORKSPACE
-
                 </span>
 
-
                 <h1>
-
                     Welcome, {user.name}.
-
                 </h1>
 
-
                 <p>
-
                     Your restaurant workspace is ready.
-
                 </p>
-
 
                 <div
                     className="erp-dashboard__session"
@@ -71,23 +52,18 @@ const Dashboard = () => {
                     />
 
                     <span>
-
                         Authenticated staff session
-
                     </span>
 
                 </div>
 
-
                 <div className="erp-dashboard__notice">
-
                     Dashboard modules are under development.
-
                 </div>
 
             </section>
 
-        </main>
+        </div>
 
     );
 
