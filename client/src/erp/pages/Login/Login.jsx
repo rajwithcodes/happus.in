@@ -1,7 +1,9 @@
+import { useAuth } from "../../hooks/useAuth";
 import {
     useState,
     useRef,
 } from "react";
+import { Navigate } from "react-router-dom";
 
 import {
     UserRound,
@@ -94,6 +96,16 @@ function validateLoginForm(values) {
 ============================================== */
 
 const Login = () => {
+    const {
+        login,
+        isAuthenticated,
+        isAuthenticating,
+        isBusy,
+        error: authError,
+        clearError,
+    } = useAuth();
+
+    const submissionRef = useRef(false);
 
     const [form, setForm] =
         useState(INITIAL_FORM);
@@ -114,31 +126,59 @@ const Login = () => {
 
     function handleChange(event) {
 
+        if (submissionRef.current || isBusy) {
+
+            return;
+
+        }
+
         const {
             name,
             value,
         } = event.target;
 
+
         setForm((current) => ({
+
             ...current,
+
             [name]: value,
+
         }));
+
 
         setErrors((current) => {
 
             if (!current[name]) {
+
                 return current;
+
             }
 
             return {
+
                 ...current,
+
                 [name]: undefined,
+
             };
+
         });
 
+
         if (formError) {
+
             setFormError("");
+
         }
+
+
+        if (authError) {
+
+            clearError();
+
+        }
+
     }
 
 
@@ -146,16 +186,36 @@ const Login = () => {
        Form Submission
     ========================================== */
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
 
         event.preventDefault();
 
+
+        // Prevent duplicate authentication requests.
+
+        if (
+            submissionRef.current ||
+            isBusy ||
+            isAuthenticated
+        ) {
+
+            return;
+
+        }
+
+
         setFormError("");
+
+        clearError();
+
+
+        // Validate credentials before API request.
 
         const validationErrors =
             validateLoginForm(form);
 
         setErrors(validationErrors);
+
 
         if (
             Object.keys(validationErrors).length > 0
@@ -168,28 +228,67 @@ const Login = () => {
             } else if (validationErrors.password) {
 
                 passwordRef.current?.focus();
+
             }
 
             return;
+
         }
 
-        /*
-         * Authentication will be connected
-         * during the next development phase.
-         *
-         * No simulated authentication.
-         * No hardcoded credentials.
-         * No client-side session creation.
-         */
 
-        setFormError(
-            "Staff authentication is not connected yet."
+        submissionRef.current = true;
+
+
+        try {
+
+            await login({
+
+                username: form.username.trim(),
+
+                password: form.password,
+
+            });
+
+
+            // Navigation will be integrated separately.
+
+        } catch {
+
+            // Authentication errors are managed by AuthProvider.
+
+        } finally {
+
+            // Remove password from form state.
+
+            setForm((current) => ({
+
+                ...current,
+
+                password: "",
+
+            }));
+
+
+            submissionRef.current = false;
+
+        }
+
+    }
+    // ==================================================
+    // Redirect authenticated staff
+    // ==================================================
+
+    if (isAuthenticated) {
+
+        return (
+
+            <Navigate
+                to="/erp/dashboard"
+                replace
+            />
+
         );
 
-        setForm((current) => ({
-            ...current,
-            password: "",
-        }));
     }
 
 
@@ -377,16 +476,26 @@ const Login = () => {
                         noValidate
                     >
 
-                        {formError && (
+                        {(formError || authError) && (
 
                             <Alert
-                                variant="info"
-                                title="Authentication unavailable"
-                                onDismiss={() =>
-                                    setFormError("")
-                                }
+
+                                variant="danger"
+
+                                title="Unable to sign in"
+
+                                onDismiss={() => {
+
+                                    setFormError("");
+
+                                    clearError();
+
+                                }}
+
                             >
-                                {formError}
+
+                                {formError || authError}
+
                             </Alert>
 
                         )}
@@ -413,6 +522,7 @@ const Login = () => {
                             spellCheck={false}
 
                             maxLength={50}
+                            disabled={isBusy || isAuthenticated}
 
                             required
                         />
@@ -432,19 +542,37 @@ const Login = () => {
 
                             autoComplete="current-password"
 
+                            disabled={isBusy || isAuthenticated}
                             required
                         />
 
 
                         <Button
+
                             type="submit"
+
                             variant="primary"
+
                             size="lg"
+
                             fullWidth
+
                             rightIcon={ArrowRight}
+
                             className="erp-login__submit"
+
+                            loading={isAuthenticating}
+
+                            disabled={isBusy || isAuthenticated}
+
                         >
-                            Sign In
+
+                            {isAuthenticating
+                                ? "Signing in..."
+                                : isAuthenticated
+                                    ? "Signed in"
+                                    : "Sign In"}
+
                         </Button>
 
                     </form>

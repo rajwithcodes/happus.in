@@ -137,7 +137,17 @@ function writeAuthSessionState(state) {
 
 // Must be called while holding the authentication lock.
 
-export function resetAuthSessionState() {
+export function resetAuthSessionState(
+    refreshState = "idle"
+) {
+
+    if (!VALID_REFRESH_STATES.has(refreshState)) {
+
+        throw new TypeError(
+            "Invalid authentication refresh state."
+        );
+
+    }
 
     return writeAuthSessionState({
 
@@ -145,7 +155,7 @@ export function resetAuthSessionState() {
 
         generation: crypto.randomUUID(),
 
-        refreshState: "idle",
+        refreshState,
 
     });
 

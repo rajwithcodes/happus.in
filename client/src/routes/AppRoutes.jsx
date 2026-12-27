@@ -19,6 +19,7 @@ import {
 
 import MainLayout from "../layouts/MainLayout";
 import Home from "../pages/Home/Home";
+import WorkspaceLoader from "../erp/components/common/WorkspaceLoader/WorkspaceLoader";
 
 import ComingSoon from "../components/common/ComingSoon/ComingSoon";
 
@@ -33,6 +34,9 @@ const ERPRootLayout = lazy(
 
 const ERPLogin = lazy(
     () => import("../erp/pages/Login/Login")
+);
+const ERPDashboard = lazy(
+    () => import("../erp/pages/Dashboard/Dashboard")
 );
 
 
@@ -53,12 +57,9 @@ const AppRoutes = () => {
                 element={
                     <Suspense
                         fallback={
-                            <div
-                                role="status"
-                                aria-live="polite"
-                            >
-                                Loading HAPPUS Workspace...
-                            </div>
+                            <WorkspaceLoader
+                                message="Preparing your workspace"
+                            />
                         }
                     >
                         <ERPRootLayout />
@@ -82,6 +83,13 @@ const AppRoutes = () => {
                     path="login"
                     element={<ERPLogin />}
                 />
+
+                {/* ERP Dashboard */}
+                <Route
+                    path="dashboard"
+                    element={<ERPDashboard />}
+                />
+
 
                 {/* Unknown ERP Routes */}
                 <Route

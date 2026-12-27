@@ -1,0 +1,203 @@
+.happus-workspace-loader {
+
+    box-sizing: border-box;
+
+    display: grid;
+
+    place-items: center;
+
+    width: 100%;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    padding: 24px;
+
+    background: #f8f9fb;
+
+    color: #18181b;
+
+    font-family: Inter, system-ui, sans-serif;
+
+}
+
+
+.happus-workspace-loader__content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    width: 100%;
+
+    max-width: 360px;
+
+    text-align: center;
+
+    animation: happus-loader-enter 180ms ease-out both;
+
+}
+
+
+.happus-workspace-loader__logo {
+
+    display: block;
+
+    width: clamp(180px, 45vw, 260px);
+
+    height: 80px;
+
+    object-fit: cover;
+
+    object-position: center 52%;
+
+}
+
+
+.happus-workspace-loader__label {
+
+    margin-top: 8px;
+
+    color: #967323;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.24em;
+
+}
+
+
+.happus-workspace-loader__track {
+
+    position: relative;
+
+    width: 132px;
+
+    height: 3px;
+
+    margin-top: 32px;
+
+    overflow: hidden;
+
+    border-radius: 999px;
+
+    background: #e8e2d5;
+
+}
+
+
+.happus-workspace-loader__indicator {
+
+    display: block;
+
+    width: 40%;
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: #b28b30;
+
+    animation: happus-loader-progress 1.2s ease-in-out infinite;
+
+}
+
+
+.happus-workspace-loader__message {
+
+    margin: 16px 0 0;
+
+    color: #475569;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    line-height: 1.5;
+
+}
+
+
+.happus-workspace-loader__credit {
+
+    margin-top: 40px;
+
+    color: #64748b;
+
+    font-size: 11px;
+
+    letter-spacing: 0.04em;
+
+}
+
+
+.happus-workspace-loader__credit strong {
+
+    font-weight: 700;
+
+    color: #475569;
+
+}
+
+
+@keyframes happus-loader-progress {
+
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(350%);
+    }
+
+}
+
+
+@keyframes happus-loader-enter {
+
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+@media (max-height: 420px) {
+
+    .happus-workspace-loader__track {
+        margin-top: 16px;
+    }
+
+    .happus-workspace-loader__credit {
+        margin-top: 20px;
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .happus-workspace-loader__content,
+    .happus-workspace-loader__indicator {
+
+        animation: none;
+
+    }
+
+    .happus-workspace-loader__indicator {
+
+        transform: translateX(75%);
+
+    }
+
+}

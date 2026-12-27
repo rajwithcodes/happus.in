@@ -15,8 +15,14 @@ import {
 import {
     isRefreshEligibleError,
     isCancelledRequest,
+    isTerminalAuthError,
+    isUnauthorizedError,
+    isForbiddenError,
 } from "../utils/authErrors";
-
+import {
+    AUTH_EVENTS,
+    publishAuthEvent,
+} from "../utils/authEvents";
 
 // ==================================================
 // Interceptor configuration
@@ -91,7 +97,24 @@ function requireCurrentGeneration(generation) {
     return state;
 
 }
+// ==================================================
+// Notify authenticated UI of session invalidation
+// ==================================================
 
+function notifySessionInvalidation(authGeneration) {
+
+    requireCurrentGeneration(authGeneration);
+
+
+    publishAuthEvent({
+
+        type: AUTH_EVENTS.SESSION_INVALIDATED,
+
+        authGeneration,
+
+    });
+
+}
 
 // ==================================================
 // Attach authentication generation
@@ -200,10 +223,16 @@ function canRefreshRequest(error) {
 // Handle failed API responses
 // ==================================================
 
+// ==================================================
+// Handle failed API responses
+// ==================================================
+
 async function handleResponseError(error) {
 
     const config = error?.config;
 
+
+    // Ignore cancelled requests.
 
     if (isCancelledRequest(error)) {
 
@@ -212,18 +241,10 @@ async function handleResponseError(error) {
     }
 
 
-    // Reject errors belonging to an old session.
+    // Public and authentication endpoints are
+    // not handled by the staff interceptor.
 
-    if (isProtectedRequest(config)) {
-
-        requireCurrentGeneration(
-            config.authGeneration
-        );
-
-    }
-
-
-    if (!canRefreshRequest(error)) {
+    if (!isProtectedRequest(config)) {
 
         throw error;
 
@@ -234,35 +255,146 @@ async function handleResponseError(error) {
         config.authGeneration;
 
 
-    config._authRetried = true;
+    // Reject responses belonging to an old session.
 
-
-    // Refresh only the expected generation.
-
-    await refreshAuthentication(
+    requireCurrentGeneration(
         expectedGeneration
     );
 
 
-    // Check whether the session changed
-    // while waiting for refresh completion.
+    // Invalidate terminal authentication failures.
 
-    const state = requireCurrentGeneration(
-        expectedGeneration
-    );
+    if (isTerminalAuthError(error)) {
 
-
-    if (
-        config.signal?.aborted ||
-        state.refreshState !== "idle"
-    ) {
+        notifySessionInvalidation(
+            expectedGeneration
+        );
 
         throw error;
 
     }
 
 
-    // Retry eligible read-only request once.
+    // Prevent repeated refresh attempts.
+
+    if (
+        config._authRetried &&
+        isUnauthorizedError(error)
+    ) {
+
+        notifySessionInvalidation(
+            expectedGeneration
+        );
+
+        throw error;
+
+    }
+
+
+    // Only eligible read-only requests can
+    // trigger automatic refresh and retry.
+
+    if (!canRefreshRequest(error)) {
+
+        throw error;
+
+    }
+
+
+    config._authRetried = true;
+
+
+    let refreshedUser;
+
+
+    try {
+
+        refreshedUser = await refreshAuthentication(
+            expectedGeneration
+        );
+
+    } catch (refreshError) {
+
+        const state = requireCurrentGeneration(
+            expectedGeneration
+        );
+
+
+        // A failed rotation may leave the session
+        // in an uncertain state. Require recovery.
+
+        if (
+            state.refreshState === "pending" ||
+            isUnauthorizedError(refreshError) ||
+            isForbiddenError(refreshError) ||
+            (
+                refreshError instanceof AuthLockError &&
+                refreshError.code === "AUTH_RECOVERY_REQUIRED"
+            )
+        ) {
+
+            notifySessionInvalidation(
+                expectedGeneration
+            );
+
+        }
+
+
+        throw refreshError;
+
+    }
+
+
+    // Confirm that the session has not changed
+    // while refresh was in progress.
+
+    const state = requireCurrentGeneration(
+        expectedGeneration
+    );
+
+
+    if (state.refreshState !== "idle") {
+
+        notifySessionInvalidation(
+            expectedGeneration
+        );
+
+        throw new AuthLockError(
+
+            "Session recovery required.",
+
+            "AUTH_RECOVERY_REQUIRED"
+
+        );
+
+    }
+
+
+    // Synchronize the latest verified identity,
+    // roles and permissions with AuthProvider.
+
+    publishAuthEvent({
+
+        type: AUTH_EVENTS.SESSION_REFRESHED,
+
+        authGeneration: expectedGeneration,
+
+        user: refreshedUser,
+
+    });
+
+
+    // Do not retry a request that was cancelled
+    // while authentication was being refreshed.
+
+    if (config.signal?.aborted) {
+
+        throw error;
+
+    }
+
+
+    // Retry the eligible read-only request once.
 
     return apiClient.request(config);
 

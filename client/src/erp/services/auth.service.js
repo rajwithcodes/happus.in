@@ -6,10 +6,8 @@ import {
 
 import {
     resetAuthSessionState,
-    setAuthRefreshState,
     readAuthSessionState,
 } from "../utils/authSessionState";
-
 // ==================================================
 // Authentication endpoints
 // ==================================================
@@ -126,18 +124,7 @@ async function executeAuthMutation(
         }
 
 
-        // Invalidate previous authentication generation.
-
-        const state = resetAuthSessionState();
-
-
-        // Prevent refresh during authentication mutation.
-
-        setAuthRefreshState(
-            state.generation,
-            "pending"
-        );
-
+        resetAuthSessionState("pending");
 
         const result = await operation();
 

@@ -16,6 +16,15 @@ import {
     subscribeToAuthSessionState,
 } from "../utils/authSessionState";
 
+import {
+    restoreStaffSession,
+    RESTORATION_STATUS,
+} from "../services/sessionRestoration";
+import {
+    AUTH_EVENTS,
+    subscribeToAuthEvents,
+} from "../utils/authEvents";
+
 
 // ==================================================
 // Authentication states
@@ -83,6 +92,7 @@ export default function AuthProvider({ children }) {
         useState(null);
 
     const authGenerationRef = useRef(null);
+    const authenticatedUserIdRef = useRef(null);
 
     const [status, setStatus] = useState(
         AUTH_STATUS.INITIALIZING
@@ -93,6 +103,14 @@ export default function AuthProvider({ children }) {
     const [error, setError] = useState(null);
 
     const operationRef = useRef(null);
+    const [restorationAttempt, setRestorationAttempt] =
+        useState(0);
+
+    const [canRetryRestoration, setCanRetryRestoration] =
+        useState(false);
+
+    const restorationGenerationRef =
+        useRef(undefined);
     // ==================================================
     // Clear local authenticated session
     // ==================================================
@@ -100,6 +118,7 @@ export default function AuthProvider({ children }) {
     const clearAuthenticatedSession = useCallback(() => {
 
         authGenerationRef.current = null;
+        authenticatedUserIdRef.current = null;
 
         setAuthGeneration(null);
 
@@ -108,6 +127,190 @@ export default function AuthProvider({ children }) {
         setStatus(AUTH_STATUS.UNAUTHENTICATED);
 
     }, []);
+
+    // ==================================================
+    // Automatic staff session restoration
+    // ==================================================
+
+    useEffect(() => {
+
+        let isActive = true;
+
+
+        async function initializeSession() {
+
+            const result = await restoreStaffSession(
+                restorationGenerationRef.current
+            );
+
+
+            // Ignore results from an obsolete effect.
+
+            if (!isActive) {
+
+                return;
+
+            }
+            restorationGenerationRef.current =
+                result.retryGeneration ?? undefined;
+
+
+            if (
+                result.status ===
+                RESTORATION_STATUS.AUTHENTICATED
+            ) {
+
+                try {
+
+                    // Verify generation again before
+                    // committing authentication state.
+
+                    const state = readAuthSessionState();
+
+
+                    if (
+                        state === null ||
+                        state.generation !==
+                        result.authGeneration ||
+                        state.refreshState !== "idle"
+                    ) {
+
+                        throw new AuthLockError(
+
+                            "Authentication session has changed.",
+
+                            "AUTH_SESSION_CHANGED"
+
+                        );
+
+                    }
+
+
+                    authGenerationRef.current =
+                        result.authGeneration;
+
+                    setAuthGeneration(
+                        result.authGeneration
+                    );
+                    authenticatedUserIdRef.current = result.user.id;
+
+                    setUser(result.user);
+
+                    setError(null);
+
+                    setCanRetryRestoration(false);
+
+                    setStatus(
+                        AUTH_STATUS.AUTHENTICATED
+                    );
+
+
+                } catch {
+
+                    clearAuthenticatedSession();
+
+                    setCanRetryRestoration(false);
+
+                    setError(
+                        "Unable to verify your session. Please sign in again."
+                    );
+
+                }
+
+
+                return;
+
+            }
+
+
+            clearAuthenticatedSession();
+
+            setError(result.error ?? null);
+
+
+            if (
+                result.status ===
+                RESTORATION_STATUS.ERROR
+            ) {
+
+                setCanRetryRestoration(
+                    result.retryable === true
+                );
+
+                setStatus(
+                    AUTH_STATUS.ERROR
+                );
+
+                return;
+
+            }
+
+
+            setCanRetryRestoration(false);
+
+        }
+
+
+        // Defer startup so that obsolete StrictMode
+        // effects can be discarded before execution.
+
+        queueMicrotask(() => {
+
+            if (isActive) {
+
+                void initializeSession();
+
+            }
+
+        });
+
+
+        return () => {
+
+            isActive = false;
+
+        };
+
+    }, [
+        restorationAttempt,
+        clearAuthenticatedSession,
+    ]);
+    // ==================================================
+    // Retry session restoration
+    // ==================================================
+
+    const retrySessionRestoration = useCallback(() => {
+
+        if (
+            status !== AUTH_STATUS.ERROR ||
+            !canRetryRestoration ||
+            operationRef.current !== null
+        ) {
+
+            return;
+
+        }
+
+
+        clearAuthenticatedSession();
+
+        setError(null);
+
+        setCanRetryRestoration(false);
+
+        setStatus(
+            AUTH_STATUS.INITIALIZING
+        );
+
+        setRestorationAttempt(
+            (current) => current + 1
+        );
+
+    }, [
+        status,
+        canRetryRestoration,
+        clearAuthenticatedSession,
+    ]);
 
 
     // ==================================================
@@ -205,6 +408,167 @@ export default function AuthProvider({ children }) {
 
     }, [clearAuthenticatedSession]);
 
+    // ==================================================
+    // Authentication lifecycle event synchronization
+    // ==================================================
+
+    useEffect(() => {
+
+        function handleAuthEvent(event) {
+
+            const currentGeneration =
+                authGenerationRef.current;
+
+
+            // Ignore events belonging to an old session.
+
+            if (
+                currentGeneration === null ||
+                event.authGeneration !== currentGeneration
+            ) {
+
+                return;
+
+            }
+
+
+            // Ignore events during explicit authentication
+            // operations such as login and logout.
+
+            if (operationRef.current !== null) {
+
+                return;
+
+            }
+
+
+            // Handle terminal session invalidation.
+
+            if (
+                event.type ===
+                AUTH_EVENTS.SESSION_INVALIDATED
+            ) {
+
+                clearAuthenticatedSession();
+
+                setCanRetryRestoration(false);
+
+                setError(
+                    "Your session is no longer valid. Please sign in again."
+                );
+
+                return;
+
+            }
+
+
+            // Synchronize refreshed staff identity.
+
+            if (
+                event.type ===
+                AUTH_EVENTS.SESSION_REFRESHED
+            ) {
+
+                try {
+
+                    const state = readAuthSessionState();
+
+
+                    if (
+                        state === null ||
+                        state.generation !== currentGeneration ||
+                        state.refreshState !== "idle"
+                    ) {
+
+                        clearAuthenticatedSession();
+
+                        setCanRetryRestoration(false);
+
+                        setError(
+                            "Your session has changed. Please sign in again."
+                        );
+
+                        return;
+
+                    }
+
+
+                    const refreshedUser = event.user;
+
+
+                    if (
+                        refreshedUser === null ||
+                        refreshedUser.accountType !== "STAFF" ||
+                        typeof refreshedUser.id !== "string" ||
+                        !Array.isArray(refreshedUser.roles) ||
+                        !Array.isArray(refreshedUser.permissions)
+                    ) {
+
+                        clearAuthenticatedSession();
+
+                        setCanRetryRestoration(false);
+
+                        setError(
+                            "Unable to verify your staff account."
+                        );
+
+                        return;
+
+                    }
+
+
+                    // Never replace the current identity
+                    // with a different staff account.
+
+                    if (
+                        authenticatedUserIdRef.current === null ||
+                        authenticatedUserIdRef.current !== refreshedUser.id
+                    ) {
+
+                        clearAuthenticatedSession();
+
+                        setCanRetryRestoration(false);
+
+                        setError(
+                            "Your account has changed. Please sign in again."
+                        );
+
+                        return;
+
+                    }
+
+
+                    // Update verified user identity,
+                    // roles and permissions.
+
+                    setUser(refreshedUser);
+
+                } catch {
+
+                    clearAuthenticatedSession();
+
+                    setCanRetryRestoration(false);
+
+                    setError(
+                        "Unable to verify your session. Please sign in again."
+                    );
+
+                }
+
+            }
+
+        }
+
+
+        return subscribeToAuthEvents(
+            handleAuthEvent
+        );
+
+    }, [
+
+        clearAuthenticatedSession,
+    ]);
+
 
     // ==================================================
     // Operation locking
@@ -295,6 +659,9 @@ export default function AuthProvider({ children }) {
             authGenerationRef.current = generation;
 
             setAuthGeneration(generation);
+
+            authenticatedUserIdRef.current =
+                authenticatedUser.id;
 
             setUser(authenticatedUser);
 
@@ -568,6 +935,9 @@ export default function AuthProvider({ children }) {
         logoutAll,
 
         clearError,
+        canRetryRestoration,
+
+        retrySessionRestoration,
 
         hasRole,
 
@@ -603,6 +973,9 @@ export default function AuthProvider({ children }) {
         logoutAll,
 
         clearError,
+        canRetryRestoration,
+
+        retrySessionRestoration,
 
         hasRole,
 
