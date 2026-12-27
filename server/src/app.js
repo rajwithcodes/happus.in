@@ -21,6 +21,9 @@ const csrfProtection = require(
 
 const healthRoutes = require("./routes/health.routes");
 const authRoutes = require("./routes/auth.routes");
+const menuCategoryRoutes = require(
+    "./routes/menuCategory.routes"
+);
 
 const app = express();
 // Application Lifecycle State
@@ -64,6 +67,9 @@ app.use(cookieParser());
 
 // Authentication Routes
 app.use("/api/auth", authRoutes);
+
+// Menu Category Management
+app.use("/api/categories", menuCategoryRoutes);
 
 
 // Health Check

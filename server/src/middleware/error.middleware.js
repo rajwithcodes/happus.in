@@ -8,9 +8,17 @@ const errorHandler = (err, req, res, next) => {
     }
 
     let error = err;
+    if (err.name === "VersionError") {
+        error = new ApiError(
+            409,
+            "Resource has changed. Refresh and try again.",
+            [],
+            "VERSION_CONFLICT"
+        );
+    }
 
     // Mongoose Validation Error
-    if (err.name === "ValidationError") {
+    else if (err.name === "ValidationError") {
         error = new ApiError(
             400,
             "Database validation failed",
@@ -71,8 +79,8 @@ const errorHandler = (err, req, res, next) => {
 
     const statusCode =
         Number.isInteger(error.statusCode) &&
-        error.statusCode >= 400 &&
-        error.statusCode <= 599
+            error.statusCode >= 400 &&
+            error.statusCode <= 599
             ? error.statusCode
             : 500;
 
